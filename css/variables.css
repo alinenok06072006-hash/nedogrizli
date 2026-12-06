@@ -1,0 +1,16 @@
+/* Переменные: цвета, шрифт, единица масштаба */
+
+:root {
+  --c-paper: #fff;
+  --c-hint: #222;
+  --c-grass: #00ba21;
+  --c-bark: #c05300;
+  --c-wood: #f5a14f;
+  --c-fruit: #ffd600;
+
+  --font-display: "Aventura", sans-serif;
+
+  /* Один пиксель макета (артборд Figma — 1280px).
+     cqi считается от ближайшего контейнера — .poster */
+  --px: calc(100cqi / 1280);
+}

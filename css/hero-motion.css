@@ -1,0 +1,286 @@
+/* Блок 1 — анимации
+   Всё движение включается только если пользователь не просил его убрать
+   (prefers-reduced-motion). Без анимаций блок выглядит как макет, но яблоко висит на ветке.
+
+   Таймлайн при загрузке (мс):
+     550, 850, 1150, 1450  четыре укуса плашки; плашка стоит на месте и чуть вздрагивает
+     2000                  на ветке вырастает яблоко
+     с 1900                шипы мигают, деревья и яблоко качаются (всегда)
+     с 2700                вокруг яблока расходятся кольца-подсказки «кликни»
+
+   Таймлайн после клика по яблоку (мс):
+     0         яблоко дёргается и отрывается
+     200       падает; удар о прицеп ≈ 850, прицеп проседает
+     1300      состав берёт разгон и уезжает за правый край, колёса крутятся */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ==========================================================================
+     1. Плашка: стоит на месте, её обгрызают, она слегка вздрагивает от укусов
+     ========================================================================== */
+
+  .hero__header {
+    animation: banner-gnaw 1500ms 400ms;
+  }
+
+  /* Куски, которые откусывают: чуть раздуваются и исчезают с поворотом.
+     Каждый кусок пропадает за 80ms до пика вздрагивания */
+  .banner__chunk {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chomp 160ms ease-in both;
+  }
+
+  .banner__chunk--top    { animation-delay: 470ms; }
+  .banner__chunk--right  { animation-delay: 770ms; }
+  .banner__chunk--bottom { animation-delay: 1070ms; }
+  .banner__chunk--left   { animation-delay: 1370ms; }
+
+  /* Шипы мигают вразнобой, как неисправный неон */
+  .banner__spike {
+    animation: blink 1600ms 1900ms linear infinite;
+  }
+
+  .banner__spike:nth-child(2) { animation-duration: 2100ms; animation-delay: 2200ms; }
+  .banner__spike:nth-child(3) { animation-duration: 1800ms; animation-delay: 2000ms; }
+  .banner__spike:nth-child(4) { animation-duration: 2400ms; animation-delay: 2400ms; }
+
+  /* ==========================================================================
+     2. Сад: деревья качаются от основания, яблоко — вместе с веткой и само по себе
+     ========================================================================== */
+
+  .hero__tree {
+    transform-origin: bottom;
+    animation: sway 5000ms ease-in-out infinite;
+  }
+
+  .hero__tree--right {
+    animation-duration: 6000ms;
+    animation-delay: -2000ms;
+  }
+
+  /* Яблоко повторяет качание левого дерева: тот же наклон с той же точкой опоры —
+     основанием ствола (на 660px макета ниже верха яблока) */
+  .apple {
+    transform-origin: 0 calc(660 * var(--px));
+    animation: sway 5000ms ease-in-out infinite;
+  }
+
+  /* Подсказка: два кольца по очереди расходятся от яблока, как волны */
+  .apple::before,
+  .apple::after {
+    animation: ping 1800ms 2700ms ease-out infinite backwards;
+  }
+
+  .apple::after {
+    animation-delay: 3600ms;
+  }
+
+  /* При наведении яблоко чуть подаётся навстречу */
+  .apple__fruit {
+    transition: scale 200ms ease-out;
+  }
+
+  /* Маятник: точка опоры — конец черенка (105, 0 в координатах SVG яблока) */
+  .apple__body {
+    transform-box: view-box;
+    transform-origin: 105px 0;
+    animation:
+      grow 700ms 2000ms both,
+      swing 1600ms ease-in-out infinite;
+  }
+
+  /* ==========================================================================
+     3. По клику на яблоко: оно падает в прицеп, состав уезжает.
+     Клик отмечает радиокнопку внутри яблока; пока она отмечена, на элементы
+     навешиваются новые анимации — они стартуют в момент клика и играют один раз.
+     Уже идущие (sway, swing, grow) продолжаются без рывка: браузер сопоставляет их по имени.
+     ========================================================================== */
+
+  .convoy:has(.apple__pick:checked) {
+    animation: drive 2400ms 1300ms forwards;
+  }
+
+  .convoy:has(.apple__pick:checked) .apple {
+    animation:
+      sway 5000ms ease-in-out infinite,
+      detach 200ms ease-out forwards,
+      fall 1100ms 200ms both;
+  }
+
+  .convoy:has(.apple__pick:checked) .apple__body {
+    animation:
+      grow 700ms 2000ms both,
+      swing 1600ms ease-in-out infinite,
+      tumble 900ms forwards;
+  }
+
+  .convoy:has(.apple__pick:checked) .cart {
+    animation: cart-bump 400ms 850ms forwards;
+  }
+
+  .truck__body {
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  .truck__wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .convoy:has(.apple__pick:checked) .truck__body {
+    animation: truck-rock 2400ms 1300ms forwards;
+  }
+
+  .convoy:has(.apple__pick:checked) .truck__wheel {
+    animation: roll-truck 2400ms 1300ms forwards;
+  }
+
+  .convoy:has(.apple__pick:checked) .cart__wheel {
+    animation: roll-cart 2400ms 1300ms forwards;
+  }
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+/* --- Плашка. 1500ms, 1% = 15ms. Пики укусов на 10%, 30%, 50%, 70%:
+   короткий толчок в сторону укуса, лёгкая отдача и покой --- */
+@keyframes banner-gnaw {
+  0%, 6%, 18%, 26%, 38%, 46%, 58%, 66%, 78%, 100% {
+    scale: 100%;
+    rotate: 0deg;
+    translate: 0 0;
+  }
+
+  /* укус сверху — плашку чуть тянет вверх */
+  10% { scale: 101% 99%; rotate: -1deg; translate: 0 calc(-3 * var(--px)); }
+  14% { translate: 0 calc(1 * var(--px)); }
+
+  /* укус справа */
+  30% { scale: 99% 101%; rotate: 1deg; translate: calc(3 * var(--px)) 0; }
+  34% { translate: calc(-1 * var(--px)) 0; }
+
+  /* укус снизу */
+  50% { scale: 101% 99%; rotate: 1deg; translate: 0 calc(3 * var(--px)); }
+  54% { translate: 0 calc(-1 * var(--px)); }
+
+  /* укус слева */
+  70% { scale: 99% 101%; rotate: -1deg; translate: calc(-3 * var(--px)) 0; }
+  74% { translate: calc(1 * var(--px)) 0; }
+}
+
+@keyframes chomp {
+  0% { scale: 100%; }
+  50% { scale: 106%; }
+  100% { scale: 0%; rotate: 30deg; }
+}
+
+@keyframes blink {
+  0%, 40% { opacity: 1; }
+  42% { opacity: 0; }
+  46% { opacity: 1; }
+  48%, 62% { opacity: 0; }
+  64%, 100% { opacity: 1; }
+}
+
+/* --- Сад --- */
+@keyframes sway {
+  0%, 100% { transform: skewX(1deg); }
+  50% { transform: skewX(-1deg); }
+}
+
+@keyframes swing {
+  0%, 100% { rotate: 4deg; }
+  50% { rotate: -4deg; }
+}
+
+@keyframes grow {
+  0% { scale: 0%; animation-timing-function: ease-out; }
+  60% { scale: 112%; }
+  80% { scale: 96%; }
+  100% { scale: 100%; }
+}
+
+@keyframes ping {
+  0% { scale: 70%; opacity: 0; }
+  15% { opacity: 1; }
+  100% { scale: 130%; opacity: 0; }
+}
+
+/* --- Падение. Без 0%: начинаем с текущего наклона/угла, без рывка --- */
+@keyframes detach {
+  to { transform: skewX(0deg); }
+}
+
+@keyframes tumble {
+  15% { rotate: 10deg; }
+  25% { rotate: -8deg; }
+  70% { rotate: -20deg; }
+  100% { rotate: 0deg; }
+}
+
+/* 1100ms: свободное падение 650ms, потом сплющивание об дно прицепа.
+   fill both: пока идёт задержка, яблоко держится на ветке (а не в ящике, куда его ставит :checked) */
+@keyframes fall {
+  0% {
+    translate: 0 calc(-829 * var(--px));
+    scale: 100%;
+    transform-origin: 50% 100%;
+    animation-timing-function: ease-in;
+  }
+  59% {
+    translate: 0 0;
+    scale: 100%;
+    animation-timing-function: ease-out;
+  }
+  66% { translate: 0 0; scale: 120% 80%; }
+  76% { scale: 94% 106%; }
+  86% { scale: 103% 97%; }
+  100% {
+    translate: 0 0;
+    scale: 100%;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes cart-bump {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  30% { translate: 0 calc(8 * var(--px)); animation-timing-function: ease-in-out; }
+  65% { translate: 0 calc(-3 * var(--px)); }
+  100% { translate: 0 0; }
+}
+
+/* --- Отъезд. Грузовик смотрит вправо: короткий откат назад (влево),
+   потом разгон вправо за край. Путь 1300px макета — прицеп целиком уходит за 1280 --- */
+@keyframes drive {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  12% { translate: calc(-14 * var(--px)) 0; animation-timing-function: ease-in; }
+  100% { translate: calc(1300 * var(--px)) 0; }
+}
+
+/* Кузов на подвеске: при откате клюёт носом, при разгоне приседает на зад */
+@keyframes truck-rock {
+  0% { rotate: 0deg; }
+  8% { rotate: 1deg; }
+  16% { rotate: -2deg; }
+  30% { rotate: 1deg; }
+  45% { rotate: -1deg; }
+  60%, 100% { rotate: 0deg; }
+}
+
+/* Колёса: угол = путь / длина окружности (r 44 → 276px, r 30 → 188px макета).
+   Вправо — по часовой стрелке */
+@keyframes roll-truck {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  12% { rotate: -18deg; animation-timing-function: ease-in; }
+  100% { rotate: 1693deg; }
+}
+
+@keyframes roll-cart {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  12% { rotate: -27deg; animation-timing-function: ease-in; }
+  100% { rotate: 2483deg; }
+}

@@ -1,0 +1,167 @@
+/* Блок 2 — анимации
+   Продолжение сцены из блока 1: всё запускается тем же кликом по яблоку
+   (радиокнопка .apple__pick отмечена), но с задержкой — когда состав из блока 1
+   уже уехал за правый край (там отъезд заканчивается на 3700 мс).
+   До клика состав ждёт за правым краем, яблоко лежит в ящике.
+   С reduced-motion — сразу финальный кадр, как в макете.
+
+   Таймлайн от клика (мс):
+     3700–7700  состав въезжает справа и тормозит; пик торможения ≈ 7220 —
+                кузов клюёт носом, состав проскальзывает на 18px и откатывается назад
+     7100–7700  ящик качает: наклон вперёд, потом резкий отскок назад (≈ 7430)
+     7430–8830  отскок выбрасывает яблоко: дуга вверх-назад, удар о дорогу,
+                маленький подскок, докатывается до места
+     8900–10500 состав трогается и уезжает за левый край, яблоко остаётся
+
+   Яблоко — не часть прицепа (иначе уехало бы вместе с ним). Пока оно в ящике,
+   на нём та же анимация arrive с тем же временем, что у состава, — едут как одно целое.
+   arrive двигает свойством translate, а полёт toss — свойством transform:
+   разные свойства складываются, а не перебивают друг друга. translate применяется
+   первым (во внешней системе координат), поэтому поворот яблока не скашивает путь. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- До клика: состав ждёт за правым краем, яблоко в ящике ---------- */
+
+  .road .convoy {
+    translate: calc(2124 * var(--px)) 0;
+  }
+
+  .road__apple {
+    translate: calc(2124 * var(--px)) 0;
+    transform: translate(calc(-396 * var(--px)), calc(-158 * var(--px))) rotate(-12deg); /* в ящике */
+  }
+
+  /* ---------- После клика по яблоку в блоке 1 ---------- */
+
+  .poster:has(.apple__pick:checked) .road .convoy {
+    animation:
+      arrive 4000ms 3700ms both,
+      leave 1600ms 8900ms ease-in forwards;
+  }
+
+  .poster:has(.apple__pick:checked) .road__apple {
+    animation:
+      arrive 4000ms 3700ms both,
+      toss 1400ms 7430ms both;
+  }
+
+  .poster:has(.apple__pick:checked) .road .truck__body {
+    animation:
+      brake 4000ms 3700ms both,
+      pull-away 1600ms 8900ms forwards;
+  }
+
+  .poster:has(.apple__pick:checked) .road .truck__wheel {
+    animation:
+      roll-in-truck 4000ms 3700ms both,
+      roll-out-truck 1600ms 8900ms ease-in forwards;
+  }
+
+  .poster:has(.apple__pick:checked) .road .cart__wheel {
+    animation:
+      roll-in-cart 4000ms 3700ms both,
+      roll-out-cart 1600ms 8900ms ease-in forwards;
+  }
+
+  .poster:has(.apple__pick:checked) .road .cart {
+    transform-origin: bottom;
+    animation: cart-kick 600ms 7100ms both;
+  }
+}
+
+/* --- Въезд. Путь: левый край грузовика от 1280 (за правым краем) до −844 = 2124px макета.
+   Тормозит с проскальзыванием на 18px дальше и откатывается назад --- */
+@keyframes arrive {
+  0% { translate: calc(2124 * var(--px)) 0; animation-timing-function: ease-out; }
+  88% { translate: calc(-18 * var(--px)) 0; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+
+/* Грузовик смотрит влево: при торможении нос уходит вниз (против часовой) */
+@keyframes brake {
+  0%, 80% { rotate: 0deg; }
+  88% { rotate: -2deg; }
+  94% { rotate: 1deg; }
+  100% { rotate: 0deg; }
+}
+
+/* Колёса: угол = путь / длина окружности (r 44 → 276px, r 30 → 188px макета).
+   Влево — против часовой: 2142px → −2789deg и −4091deg; откат 18px назад */
+@keyframes roll-in-truck {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  88% { rotate: -2789deg; animation-timing-function: ease-in-out; }
+  100% { rotate: -2766deg; }
+}
+
+@keyframes roll-in-cart {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  88% { rotate: -4091deg; animation-timing-function: ease-in-out; }
+  100% { rotate: -4056deg; }
+}
+
+/* Ящик по инерции клюёт вперёд (влево), потом отскакивает назад — это и подбрасывает яблоко */
+@keyframes cart-kick {
+  0% { rotate: 0deg; }
+  25% { rotate: -3deg; animation-timing-function: ease-in; }
+  55% { rotate: 4deg; animation-timing-function: ease-out; }
+  80% { rotate: -1deg; }
+  100% { rotate: 0deg; }
+}
+
+/* Яблоко: 0% — в ящике (на 396px левее и 158px выше места на дороге), стоит ровно.
+   Дуга вверх-назад с переворотом, удар (сплющивается), подскок, докатывается.
+   Всё в одном transform: сдвиг → поворот → масштаб */
+@keyframes toss {
+  0% {
+    transform: translate(calc(-396 * var(--px)), calc(-158 * var(--px))) rotate(-12deg) scale(100%);
+    animation-timing-function: ease-out;
+  }
+  35% {
+    transform: translate(calc(-230 * var(--px)), calc(-330 * var(--px))) rotate(150deg) scale(100%);
+    animation-timing-function: ease-in;
+  }
+  /* удар о дорогу */
+  60% { transform: translate(calc(-70 * var(--px)), 0) rotate(300deg) scale(100%); }
+  63% {
+    transform: translate(calc(-64 * var(--px)), 0) rotate(305deg) scale(116%, 84%);
+    animation-timing-function: ease-out;
+  }
+  /* подскок */
+  74% {
+    transform: translate(calc(-35 * var(--px)), calc(-60 * var(--px))) rotate(335deg) scale(100%);
+    animation-timing-function: ease-in;
+  }
+  86% { transform: translate(calc(-12 * var(--px)), 0) rotate(355deg) scale(100%); }
+  89% {
+    transform: translate(calc(-8 * var(--px)), 0) rotate(357deg) scale(106%, 94%);
+    animation-timing-function: ease-out;
+  }
+  100% { transform: translate(0, 0) rotate(360deg) scale(100%); }
+}
+
+/* --- Отъезд: разгон влево на 700px макета — прицеп целиком уходит за левый край --- */
+@keyframes leave {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-700 * var(--px))); }
+}
+
+/* При разгоне нос задирается (по часовой), потом кузов успокаивается */
+@keyframes pull-away {
+  0% { rotate: 0deg; }
+  12% { rotate: 2deg; }
+  28% { rotate: -1deg; }
+  42%, 100% { rotate: 0deg; }
+}
+
+/* Докручиваем от угла, на котором колёса остановились после въезда.
+   700px → ещё −912deg и −1337deg */
+@keyframes roll-out-truck {
+  from { rotate: -2766deg; }
+  to { rotate: -3678deg; }
+}
+
+@keyframes roll-out-cart {
+  from { rotate: -4056deg; }
+  to { rotate: -5393deg; }
+}

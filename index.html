@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Недогризли — история одного яблока</title>
+  <meta name="description" content="Веб-плакат «Недогризли»: история одного яблока — от яблони до последнего укуса.">
+
+  <link rel="preload" href="fonts/aventura-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/hero-motion.css">
+  <link rel="stylesheet" href="css/road.css">
+  <link rel="stylesheet" href="css/road-motion.css">
+</head>
+<body>
+  <main class="poster">
+
+    <!-- Блок 1. Сад: плашка с названием → деревья за забором → газон с прицепом и грузовиком -->
+    <section class="hero" aria-labelledby="hero-title">
+
+      <header class="hero__header">
+        <!-- Плашка: сложная анимация (выгрызание кусков, мигание шипов) — SVG в разметке.
+             До анимации плашка «целая»: куски .banner__chunk закрывают выемки,
+             потом их откусывают, и остаётся форма из макета. -->
+        <svg class="banner" viewBox="0 0 1182 403" aria-hidden="true">
+          <g class="banner__plate" fill="#516382">
+            <path d="M32 173L0 88L41 87L141 68L219 50L526 41L928 2L963 28L997 0L1145 3L1145 54L1182 139L1145 154L1135 186L1170 225L1145 283L677 309C653 318 604 336 593 336C583 336 550 321 534 313L339 344L274 321L98 353L75 283L0 268L18 225Z"/>
+            <polygon class="banner__chunk banner__chunk--top" points="928,2 997,0 963,36"/>
+            <polygon class="banner__chunk banner__chunk--right" points="1182,139 1139,152 1129,186 1170,225"/>
+            <polygon class="banner__chunk banner__chunk--bottom" points="339,344 274,315 98,353"/>
+            <polygon class="banner__chunk banner__chunk--left" points="0,268 24,225 38,173 0,88"/>
+          </g>
+
+          <g fill="#516382">
+            <polygon class="banner__spike" points="0,44 62,56 24,21"/>
+            <polygon class="banner__spike" points="94,0 94,44 46,0"/>
+            <polygon class="banner__spike" points="1157,369 1110,333 1127,394"/>
+            <polygon class="banner__spike" points="1086,403 1064,333 1046,403"/>
+          </g>
+        </svg>
+
+        <hgroup class="hero__heading">
+          <h1 class="hero__title" id="hero-title">Недогризли</h1>
+          <p class="hero__subtitle">История одного яблока</p>
+        </hgroup>
+      </header>
+
+      <div class="hero__garden" role="img" aria-label="Две яблони за синим забором">
+        <img class="hero__tree hero__tree--right" src="img/tree-right.svg" width="712" height="798" alt="">
+        <img class="hero__fence" src="img/fence.svg" width="919" height="187" alt="">
+        <img class="hero__tree hero__tree--left" src="img/tree-left.svg" width="794" height="934" alt="">
+      </div>
+
+      <div class="hero__lawn">
+        <div class="convoy">
+
+          <div class="cart">
+            <!-- Яблоко — кнопка: клик отмечает радиокнопку, и по :checked запускается сцена
+                 (яблоко падает, состав уезжает). Одиночную радиокнопку нельзя «отжать» —
+                 сцена играет один раз. SVG в разметке: сложная анимация частей.
+                 .apple — качается вместе с веткой и падает; .apple__body — маятник от черенка -->
+            <label class="apple">
+              <input class="apple__pick visually-hidden" type="radio" name="apple">
+              <span class="visually-hidden">Сорвать яблоко</span>
+              <svg class="apple__fruit" viewBox="0 0 200 174" aria-hidden="true">
+                <g class="apple__body">
+                  <polygon points="0,111 34,156 53,165 79,174 95,174 139,170 200,113 190,45 139,26 106,34 95,20 53,14 10,40" fill="#fe2200"/>
+                  <polygon points="105,0 105,48 124,0"/>
+                </g>
+              </svg>
+            </label>
+            <div class="cart__crate"></div>
+            <div class="cart__wheels">
+              <img class="cart__wheel" src="img/cart-wheel-rear.svg" width="60" height="60" alt="">
+              <img class="cart__wheel" src="img/cart-wheel-front.svg" width="60" height="60" alt="">
+            </div>
+          </div>
+
+          <div class="convoy__hitch"></div>
+
+          <!-- Грузовик: кузов, кабина и колёса двигаются по-разному — SVG прямо в разметке -->
+          <svg class="truck" viewBox="0 0 508 278" role="img" aria-label="Грузовичок с прицепом-ящиком">
+            <g class="truck__body">
+              <polygon points="356,24 229,14 65,0 0,55 29,218 399,211" fill="#fe2200"/>
+              <polygon points="466,96 366,80 379,211 489,213 497,160" fill="#fe2200"/>
+              <polygon points="455,106 384,98 394,144 476,148" fill="#fff"/>
+              <polygon points="496,175 476,179 471,189 493,195" fill="#ffd600"/>
+              <polygon points="501,209 19,209 14,243 508,243"/>
+            </g>
+            <g class="truck__wheel">
+              <circle cx="396" cy="234" r="44"/>
+              <polygon points="416,245 417,228 393,214 377,228 382,248 400,253" fill="#fff"/>
+            </g>
+            <g class="truck__wheel">
+              <circle cx="119" cy="234" r="44"/>
+              <polygon points="106,215 98,230 114,253 134,247 138,226 124,215" fill="#fff"/>
+            </g>
+          </svg>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Блок 2. Дорога: после того как состав из блока 1 уехал вправо, он въезжает сюда справа
+         (зеркальный — едет влево), резко тормозит, ящик подбрасывает — яблоко вылетает на дорогу,
+         состав уезжает дальше. Без анимаций — финальный кадр макета:
+         грузовик уже за левым краем, виден только хвост ящика, яблоко лежит на дороге. -->
+    <section class="road" aria-label="Дорога на рынок">
+      <!-- Яблоко — не часть прицепа: состав уезжает, а оно остаётся на дороге.
+           Двигается целиком — файлом. В разметке лежит там, где окажется в конце;
+           пока едет в ящике, анимация повторяет движение состава -->
+      <img class="road__apple" src="img/apple-fallen.svg" width="162" height="144" alt="Яблоко выпало на дорогу">
+
+      <div class="convoy convoy--reverse">
+
+        <!-- Тот же грузовик, что в блоке 1, отражённый: координаты x → 508 − x -->
+        <svg class="truck" viewBox="0 0 508 278" role="img" aria-label="Грузовичок с прицепом-ящиком">
+          <g class="truck__body">
+            <polygon points="152,24 279,14 443,0 508,55 479,218 109,211" fill="#fe2200"/>
+            <polygon points="42,96 142,80 129,211 19,213 11,160" fill="#fe2200"/>
+            <polygon points="53,106 124,98 114,144 32,148" fill="#fff"/>
+            <polygon points="12,175 32,179 37,189 15,195" fill="#ffd600"/>
+            <polygon points="7,209 489,209 494,243 0,243"/>
+          </g>
+          <g class="truck__wheel">
+            <circle cx="112" cy="234" r="44"/>
+            <polygon points="92,245 91,228 115,214 131,228 126,248 108,253" fill="#fff"/>
+          </g>
+          <g class="truck__wheel">
+            <circle cx="389" cy="234" r="44"/>
+            <polygon points="402,215 410,230 394,253 374,247 370,226 384,215" fill="#fff"/>
+          </g>
+        </svg>
+
+        <div class="convoy__hitch"></div>
+
+        <div class="cart cart--reverse">
+          <div class="cart__crate"></div>
+          <div class="cart__wheels">
+            <img class="cart__wheel" src="img/cart-wheel-rear.svg" width="60" height="60" alt="">
+            <img class="cart__wheel" src="img/cart-wheel-front.svg" width="60" height="60" alt="">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

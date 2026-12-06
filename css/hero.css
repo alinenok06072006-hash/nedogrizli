@@ -1,0 +1,239 @@
+/* Блок 1 — Сад
+   Три полосы сверху вниз: плашка → сад → газон.
+   Полосы заходят друг на друга отрицательным margin-top,
+   внутри полос объекты накладываются через grid (все в одной ячейке). */
+
+.hero {
+  overflow: clip;
+}
+
+/* ---------- Шапка: плашка (SVG) и текст в одной ячейке grid ---------- */
+
+.hero__header {
+  position: relative;
+  z-index: 1; /* поверх крон */
+  display: grid;
+  width: calc(1182 * var(--px));
+  margin: calc(74 * var(--px)) 0 0 calc(54 * var(--px));
+}
+
+.hero__header > * {
+  grid-area: 1 / 1;
+}
+
+.banner {
+  width: 100%;
+  overflow: visible; /* откусываемые куски раздуваются за край viewBox */
+}
+
+.hero__heading {
+  display: flex;
+  flex-direction: column;
+  padding: calc(82 * var(--px)) calc(103 * var(--px)) 0;
+  color: var(--c-paper);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__title,
+.hero__subtitle {
+  rotate: -4deg;
+}
+
+.hero__title {
+  align-self: center;
+  font-size: calc(128 * var(--px));
+  letter-spacing: calc(3 * var(--px));
+}
+
+.hero__subtitle {
+  align-self: end;
+  margin-top: calc(9 * var(--px));
+  font-size: calc(40 * var(--px));
+}
+
+/* ---------- Сад: деревья и забор стоят на линии газона ---------- */
+
+.hero__garden {
+  display: grid;
+  align-items: end;
+  margin-top: calc(-135 * var(--px)); /* кроны уходят под плашку */
+}
+
+.hero__garden > * {
+  position: relative; /* качающиеся деревья — в одном слое с забором, порядок как в разметке */
+  grid-area: 1 / 1;
+}
+
+.hero__tree--left {
+  justify-self: start;
+  width: calc(794 * var(--px));
+  margin: 0 0 calc(36 * var(--px)) calc(-78 * var(--px));
+}
+
+.hero__tree--right {
+  justify-self: end;
+  width: calc(712 * var(--px));
+  margin: 0 calc(-20 * var(--px)) calc(4 * var(--px)) 0;
+}
+
+.hero__fence {
+  justify-self: end;
+  width: calc(919 * var(--px));
+  margin-right: calc(-15 * var(--px));
+}
+
+/* ---------- Газон ---------- */
+
+.hero__lawn {
+  position: relative; /* рисуется поверх стволов и забора */
+  margin-top: calc(-154 * var(--px)); /* зубчатый край заходит на сад */
+  padding: calc(287 * var(--px)) 0 calc(216 * var(--px)) calc(54 * var(--px));
+  background:
+    url("../img/lawn-edge.svg") top / 100% auto no-repeat,
+    linear-gradient(transparent calc(158 * var(--px)), var(--c-grass) 0);
+}
+
+/* ---------- Состав: прицеп + сцепка + грузовик, стоят колёсами на одной линии ---------- */
+
+.convoy {
+  display: flex;
+  align-items: end;
+}
+
+.convoy__hitch {
+  width: calc(63 * var(--px));
+  height: calc(10 * var(--px));
+  margin-bottom: calc(96 * var(--px));
+  background: var(--c-bark);
+}
+
+.truck {
+  overflow: visible;
+  width: calc(508 * var(--px));
+  margin-left: calc(-24 * var(--px)); /* кузов наезжает на сцепку */
+}
+
+/* ---------- Прицеп: яблоко, ящик и колёса в одной ячейке grid ---------- */
+
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* колонка = ширина прицепа, вылетевшее яблоко её не раздвигает */
+  width: calc(423 * var(--px));
+}
+
+.cart > * {
+  grid-area: 1 / 1;
+}
+
+/* Яблоко лежит в ящике; на старте поднято на ветку (на 829px макета выше).
+   Это кнопка: по клику оказывается в ящике (без анимаций — сразу, с анимациями — падает) */
+.apple {
+  position: relative; /* для колец-подсказки; ящик ниже по разметке рисуется поверх */
+  align-self: start;
+  width: calc(200 * var(--px));
+  margin-left: calc(117 * var(--px));
+  translate: 0 calc(-829 * var(--px));
+  cursor: pointer;
+}
+
+.apple__fruit {
+  width: 100%;
+  overflow: visible;
+}
+
+.apple:hover .apple__fruit {
+  scale: 108%;
+}
+
+.apple:has(.apple__pick:focus-visible) {
+  outline: calc(4 * var(--px)) dashed var(--c-paper);
+  outline-offset: calc(12 * var(--px));
+}
+
+/* Подсказка «кликни»: два кольца вокруг яблока (в анимациях — расходятся волнами) */
+.apple::before,
+.apple::after {
+  content: "";
+  position: absolute;
+  top: calc(-28 * var(--px));
+  left: calc(-22 * var(--px));
+  width: calc(244 * var(--px));
+  height: calc(244 * var(--px));
+  border: calc(10 * var(--px)) solid var(--c-hint);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Сорвано */
+.apple:has(.apple__pick:checked) {
+  translate: 0 0;
+  cursor: default;
+}
+
+.apple:has(.apple__pick:checked) .apple__fruit {
+  scale: 100%;
+}
+
+.apple:has(.apple__pick:checked)::before,
+.apple:has(.apple__pick:checked)::after {
+  content: none;
+}
+
+/* Доски — полосы градиента */
+.cart__crate {
+  position: relative;
+  height: calc(231 * var(--px));
+  margin-top: calc(63 * var(--px));
+  background: linear-gradient(
+    var(--c-wood) calc(64 * var(--px)),
+    var(--c-bark) 0 calc(77 * var(--px)),
+    var(--c-wood) 0 calc(144 * var(--px)),
+    var(--c-bark) 0 calc(154 * var(--px)),
+    var(--c-wood) 0 calc(215 * var(--px)),
+    var(--c-bark) 0
+  );
+}
+
+/* Ручка-прорезь */
+.cart__crate::before {
+  content: "";
+  position: absolute;
+  top: calc(17 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(124 * var(--px));
+  height: calc(28 * var(--px));
+  border-radius: calc(14 * var(--px));
+  background: var(--c-bark);
+}
+
+/* Гвозди: один кружок + пять копий тенями */
+.cart__crate::after {
+  content: "";
+  position: absolute;
+  top: calc(26 * var(--px));
+  left: calc(11 * var(--px));
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+  border-radius: 50%;
+  background: var(--c-bark);
+  box-shadow:
+    0 calc(84 * var(--px)) var(--c-bark),
+    0 calc(164 * var(--px)) var(--c-bark),
+    calc(385 * var(--px)) 0 var(--c-bark),
+    calc(385 * var(--px)) calc(84 * var(--px)) var(--c-bark),
+    calc(385 * var(--px)) calc(164 * var(--px)) var(--c-bark);
+}
+
+.cart__wheels {
+  position: relative; /* поверх ящика (он тоже relative — из-за ручки и гвоздей) */
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(253 * var(--px));
+  padding-inline: calc(64 * var(--px));
+}
+
+.cart__wheel {
+  width: calc(60 * var(--px));
+}

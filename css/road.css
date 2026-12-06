@@ -1,0 +1,45 @@
+/* Блок 2 — Дорога
+   Одна полоса: сверху воздух, состав стоит колёсами на жёлтой дороге.
+   Дорога — фон секции (полоса градиента), отдельный элемент ей не нужен.
+   Состав и яблоко лежат друг на друге — grid-стопка, как в блоке 1.
+   Состав — тот же компонент .convoy, что в блоке 1, но в обратном порядке:
+   грузовик → сцепка → прицеп (едет влево). */
+
+.road {
+  overflow: clip;
+  display: grid;
+  padding: calc(229 * var(--px)) 0 calc(252 * var(--px));
+  background: linear-gradient(var(--c-fruit) 0 0) 0 calc(540 * var(--px)) / 100% calc(73 * var(--px)) no-repeat;
+}
+
+.road > * {
+  grid-area: 1 / 1;
+}
+
+/* Яблоко на дороге. Стоит в разметке раньше состава — ящик рисуется поверх,
+   пока яблоко едет внутри */
+.road__apple {
+  align-self: start;
+  justify-self: start;
+  width: calc(162 * var(--px));
+  margin: calc(189 * var(--px)) 0 calc(-20 * var(--px)) calc(225 * var(--px)); /* низом заходит на дорогу */
+}
+
+/* В финале макета грузовик уже за левым краем: прицеп выглядывает на 126px макета */
+.convoy--reverse {
+  margin-left: calc(-844 * var(--px));
+}
+
+.convoy--reverse .truck {
+  position: relative; /* кузов поверх сцепки, как в блоке 1 */
+  margin: 0 calc(-24 * var(--px)) 0 0;
+}
+
+/* Ящик отражён: ручка и гвозди сдвинуты зеркально */
+.cart--reverse .cart__crate::before {
+  left: calc(153 * var(--px));
+}
+
+.cart--reverse .cart__crate::after {
+  left: calc(15 * var(--px));
+}
