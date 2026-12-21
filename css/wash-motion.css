@@ -1,0 +1,225 @@
+/* Блок 5. Анимации.
+   Появляются пакеты, яблоко выпрыгивает из пакета под кран и моется */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика виден только кран */
+  .wash__shadow {
+    transform-origin: bottom;
+    scale: 0;
+  }
+
+  .wash__shadow--far {
+    z-index: 1;
+  }
+
+  .wash__apple {
+    --fly-x: calc(616 * var(--px));
+    --fly-y: calc(-158 * var(--px));
+    --fly-r: -16deg;
+    opacity: 0;
+    rotate: none;
+    transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--fly-r));
+  }
+
+  .wash__stream {
+    transform-origin: top;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .wash {
+    animation: loop var(--cycle) calc(var(--start-wash) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .wash__shadow {
+      animation:
+        bag-pop 540ms 0ms both,
+        bag-out 480ms 8880ms ease-in forwards;
+    }
+
+    .wash__shadow--far {
+      animation:
+        bag-pop 540ms 180ms both,
+        bag-rustle 840ms 720ms,
+        bag-behind 1ms 2068ms both,
+        bag-out 480ms 9000ms ease-in forwards;
+    }
+
+    .wash__apple {
+      animation:
+        hand-on 1ms 720ms both,
+        apple-fidget 840ms 720ms,
+        jump-x 1128ms 1560ms linear forwards,
+        jump-y 1128ms 1560ms forwards,
+        jump-r 1128ms 1560ms linear forwards,
+        tumble 1200ms 2760ms linear forwards,
+        tumble 1020ms 3960ms linear forwards,
+        tumble 972ms 4980ms linear forwards,
+        hand-off 1ms 5952ms forwards;
+    }
+
+    .wash__stream--back {
+      animation:
+        water-on 360ms 2700ms ease-in both,
+        ripple 216ms 3060ms ease-in-out infinite alternate,
+        water-off 360ms 5952ms ease-in forwards;
+    }
+
+    .wash__stream--front {
+      animation:
+        water-on 360ms 2772ms ease-in both,
+        ripple 264ms 3132ms ease-in-out infinite alternate,
+        water-off 360ms 6024ms ease-in forwards;
+    }
+  }
+}
+
+/* Пакет появляется */
+@keyframes bag-pop {
+  0% { scale: 0; animation-timing-function: ease-out; }
+  60% { scale: 104% 108%; animation-timing-function: ease-in-out; }
+  80% { scale: 102% 96%; animation-timing-function: ease-in-out; }
+  100% { scale: 100%; }
+}
+
+/* Пакет шуршит */
+@keyframes bag-rustle {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -3deg; }
+  35% { rotate: 2deg; }
+  50% { rotate: 0deg; }
+  65% { rotate: -2deg; }
+  85% { rotate: 1deg; }
+}
+
+/* Пакет уходит за яблоко */
+@keyframes bag-behind {
+  from { z-index: 1; }
+  to { z-index: 0; }
+}
+
+/* Яблоко ворочается в пакете */
+@keyframes apple-fidget {
+  0%, 50%, 100% {
+    --fly-y: calc(-158 * var(--px));
+    --fly-r: -16deg;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    --fly-y: calc(-178 * var(--px));
+    --fly-r: -24deg;
+    animation-timing-function: ease-in;
+  }
+  70% {
+    --fly-y: calc(-182 * var(--px));
+    --fly-r: -6deg;
+    animation-timing-function: ease-in;
+  }
+}
+
+/* Прыжок из пакета под кран */
+@keyframes jump-x {
+  from { --fly-x: calc(616 * var(--px)); }
+  to { --fly-x: 0px; }
+}
+
+@keyframes jump-y {
+  0% { --fly-y: calc(-158 * var(--px)); animation-timing-function: ease-out; }
+  45% { --fly-y: calc(-500 * var(--px)); animation-timing-function: ease-in; }
+  100% { --fly-y: 0px; }
+}
+
+@keyframes jump-r {
+  from { --fly-r: -16deg; }
+  to { --fly-r: -376deg; }
+}
+
+/* Яблоко крутится под водой. Высота подобрана так, чтобы оно не отрывалось от стола */
+@keyframes tumble {
+  0% { --fly-r: -16deg; --fly-y: calc(0 * var(--px)); }
+  5% { --fly-r: 2deg; --fly-y: calc(5 * var(--px)); }
+  10% { --fly-r: 20deg; --fly-y: calc(-1 * var(--px)); }
+  15% { --fly-r: 38deg; --fly-y: calc(0 * var(--px)); }
+  20% { --fly-r: 56deg; --fly-y: calc(-13 * var(--px)); }
+  25% { --fly-r: 74deg; --fly-y: calc(-24 * var(--px)); }
+  30% { --fly-r: 92deg; --fly-y: calc(-21 * var(--px)); }
+  35% { --fly-r: 110deg; --fly-y: calc(-24 * var(--px)); }
+  40% { --fly-r: 128deg; --fly-y: calc(-24 * var(--px)); }
+  45% { --fly-r: 146deg; --fly-y: calc(-12 * var(--px)); }
+  50% { --fly-r: 164deg; --fly-y: calc(-21 * var(--px)); }
+  55% { --fly-r: 182deg; --fly-y: calc(-17 * var(--px)); }
+  60% { --fly-r: 200deg; --fly-y: calc(-13 * var(--px)); }
+  65% { --fly-r: 218deg; --fly-y: calc(-25 * var(--px)); }
+  70% { --fly-r: 236deg; --fly-y: calc(-35 * var(--px)); }
+  75% { --fly-r: 254deg; --fly-y: calc(-30 * var(--px)); }
+  80% { --fly-r: 272deg; --fly-y: calc(-28 * var(--px)); }
+  85% { --fly-r: 290deg; --fly-y: calc(-26 * var(--px)); }
+  90% { --fly-r: 308deg; --fly-y: calc(-12 * var(--px)); }
+  95% { --fly-r: 326deg; --fly-y: calc(-9 * var(--px)); }
+  100% { --fly-r: 344deg; --fly-y: calc(0 * var(--px)); }
+}
+
+/* Вода включается */
+@keyframes water-on {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Вода выключается */
+@keyframes water-off {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0 0); }
+}
+
+/* Вода рябит */
+@keyframes ripple {
+  from { scale: 100%; }
+  to { scale: 104% 102%; }
+}
+
+/* Пакет исчезает */
+@keyframes bag-out {
+  0% { scale: 100%; }
+  30% { scale: 104% 106%; }
+  100% { scale: 0; }
+}
+
+/* Телефон: яблоко в единственном пакете */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .wash__shadow {
+    z-index: 1;
+  }
+
+  .wash__apple {
+    --fly-x: calc(193 * var(--px));
+  }
+
+  @container style(--loop: on) {
+    .wash__shadow {
+      animation:
+        bag-pop 540ms 0ms both,
+        bag-rustle 840ms 720ms,
+        bag-behind 1ms 2068ms both,
+        bag-out 480ms 8880ms ease-in forwards;
+    }
+
+    .wash__apple {
+      animation:
+        hand-on 1ms 720ms both,
+        apple-fidget 840ms 720ms,
+        jump-x-m 1128ms 1560ms linear forwards,
+        jump-y 1128ms 1560ms forwards,
+        jump-r 1128ms 1560ms linear forwards,
+        tumble 1200ms 2760ms linear forwards,
+        tumble 1020ms 3960ms linear forwards,
+        tumble 972ms 4980ms linear forwards,
+        hand-off 1ms 5952ms forwards;
+    }
+  }
+}
+
+@keyframes jump-x-m {
+  from { --fly-x: calc(193 * var(--px)); }
+  to { --fly-x: 0px; }
+}

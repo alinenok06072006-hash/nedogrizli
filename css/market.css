@@ -1,0 +1,99 @@
+/* Блок 3. Рынок: прилавок с лотками фруктов */
+
+.market {
+  padding: calc(53 * var(--px)) 0 calc(192 * var(--px));
+}
+
+.market__stalls {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: start;
+  height: calc(321 * var(--px));
+  background: var(--c-slate);
+}
+
+/* Белые перегородки между лотками */
+.market__stalls::before,
+.market__stalls::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  width: calc(22 * var(--px));
+  height: 100%;
+  background: var(--c-paper);
+}
+
+.market__stalls::before {
+  left: calc(389 * var(--px));
+  transform: skewX(-11deg);
+}
+
+.market__stalls::after {
+  left: calc(866 * var(--px));
+  transform: skewX(11deg);
+}
+
+.market__pile--apples {
+  width: calc(var(--apples-width) * var(--px));
+  margin-top: calc(-54 * var(--px));
+}
+
+.market__pile--bananas {
+  width: calc(var(--bananas-width) * var(--px));
+  margin: calc(20 * var(--px)) 0 0 calc(44 * var(--px));
+}
+
+.market__pile--oranges {
+  width: calc(var(--oranges-width) * var(--px));
+  margin: calc(-28 * var(--px)) 0 0 calc(39 * var(--px));
+}
+
+/* Лотки для телефона, на десктопе скрыты */
+.market__pile--bananas-m,
+.market__pile--apples-m {
+  display: none;
+}
+
+/* Телефон: лотки друг под другом */
+@media (width < 768px) {
+  .market {
+    padding: 0;
+    background: var(--c-slate);
+  }
+
+  .market__stalls {
+    display: block;
+    height: auto;
+  }
+
+  .market__pile--apples,
+  .market__pile--bananas,
+  .market__pile--oranges {
+    display: none;
+  }
+
+  .market__pile--bananas-m,
+  .market__pile--apples-m {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .market__stalls::before,
+  .market__stalls::after {
+    left: 0;
+    width: 100%;
+    height: calc(13 * var(--px-m));
+    transform: none;
+  }
+
+  .market__stalls::before {
+    top: calc(237 * var(--px-m));
+  }
+
+  .market__stalls::after {
+    top: calc(488 * var(--px-m));
+  }
+}

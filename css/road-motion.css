@@ -1,0 +1,316 @@
+/* Блок 2. Анимации.
+   Грузовик въезжает справа и тормозит, яблоко вылетает из ящика, грузовик уезжает */
+
+/* Свойства для полёта яблока: сдвиг, поворот, размер и сплющивание.
+   Каждое анимируется отдельно, поэтому траектория получается дугой */
+@property --fly-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fly-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fly-r {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --fly-s {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --fly-sx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --fly-sy {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика грузовик ждёт за правым краем */
+  .road .convoy {
+    translate: calc(2360 * var(--px)) 0;
+  }
+
+  .road__apple {
+    --fly-x: calc(-386 * var(--px));
+    --fly-y: calc(-173 * var(--px));
+    --fly-r: -5deg;
+    --fly-s: 144%;
+    translate: calc(2360 * var(--px)) 0;
+    transform:
+      translate(var(--fly-x), var(--fly-y))
+      scale(var(--fly-s)) scale(var(--fly-sx), var(--fly-sy))
+      rotate(var(--fly-r));
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .road {
+    animation: loop var(--cycle) calc(var(--start-road) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .road .convoy {
+      animation:
+        arrive 4800ms 0ms both,
+        leave 1920ms 6240ms ease-in forwards;
+    }
+
+    .road__apple {
+      animation:
+        arrive 4800ms 0ms both,
+        toss-x 538ms 4476ms linear both,
+        toss-y 538ms 4476ms ease-out both,
+        toss-r 538ms 4476ms linear both,
+        toss-s 538ms 4476ms linear both,
+        jolt 396ms 4080ms,
+        hand-off 1ms 5014ms both;
+    }
+
+    .road .truck__body {
+      animation:
+        brake 4800ms 0ms both,
+        pull-away 1920ms 6240ms forwards;
+    }
+
+    .road .truck__wheel {
+      animation:
+        roll-in-truck 4800ms 0ms both,
+        roll-out-truck 1920ms 6240ms ease-in forwards;
+    }
+
+    .road .cart__wheel {
+      animation:
+        roll-in-cart 4800ms 0ms both,
+        roll-out-cart 1920ms 6240ms ease-in forwards;
+    }
+
+    .road .cart {
+      transform-origin: bottom;
+      animation: cart-kick 720ms 4080ms both;
+    }
+  }
+}
+
+/* Грузовик въезжает и тормозит */
+@keyframes arrive {
+  0% { translate: calc(2360 * var(--px)) 0; animation-timing-function: ease-out; }
+  88% { translate: calc(218 * var(--px)) 0; animation-timing-function: ease-in-out; }
+  100% { translate: calc(236 * var(--px)) 0; }
+}
+
+/* Кузов наклоняется при торможении */
+@keyframes brake {
+  0%, 80% { rotate: 0deg; }
+  88% { rotate: -2deg; }
+  94% { rotate: 1deg; }
+  100% { rotate: 0deg; }
+}
+
+/* Колёса при въезде */
+@keyframes roll-in-truck {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  88% { rotate: -2789deg; animation-timing-function: ease-in-out; }
+  100% { rotate: -2766deg; }
+}
+
+@keyframes roll-in-cart {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  88% { rotate: -4091deg; animation-timing-function: ease-in-out; }
+  100% { rotate: -4056deg; }
+}
+
+/* Ящик качает от торможения */
+@keyframes cart-kick {
+  0% { rotate: 0deg; }
+  25% { rotate: -3deg; animation-timing-function: ease-in; }
+  55% { rotate: 4deg; animation-timing-function: ease-out; }
+  80% { rotate: -1deg; }
+  100% { rotate: 0deg; }
+}
+
+/* Яблоко дёргается в ящике */
+@keyframes jolt {
+  0% {
+    --fly-x: calc(-386 * var(--px));
+    --fly-y: calc(-173 * var(--px));
+    --fly-r: -5deg;
+    animation-timing-function: ease-out;
+  }
+  45% {
+    --fly-x: calc(-405 * var(--px));
+    --fly-y: calc(-181 * var(--px));
+    --fly-r: -19deg;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    --fly-x: calc(-386 * var(--px));
+    --fly-y: calc(-173 * var(--px));
+    --fly-r: -5deg;
+  }
+}
+
+/* Яблоко вылетает из ящика по дуге */
+@keyframes toss-x {
+  from { --fly-x: calc(-386 * var(--px)); }
+  to { --fly-x: calc(-255 * var(--px)); }
+}
+
+@keyframes toss-y {
+  from { --fly-y: calc(-173 * var(--px)); }
+  to { --fly-y: calc(-342 * var(--px)); }
+}
+
+@keyframes toss-r {
+  from { --fly-r: -5deg; }
+  to { --fly-r: 93deg; }
+}
+
+@keyframes toss-s {
+  from { --fly-s: 144%; }
+  to { --fly-s: 130%; }
+}
+
+/* Грузовик уезжает */
+@keyframes leave {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-700 * var(--px))); }
+}
+
+/* Кузов качается при разгоне */
+@keyframes pull-away {
+  0% { rotate: 0deg; }
+  12% { rotate: 2deg; }
+  28% { rotate: -1deg; }
+  42%, 100% { rotate: 0deg; }
+}
+
+/* Колёса при отъезде */
+@keyframes roll-out-truck {
+  from { rotate: -2766deg; }
+  to { rotate: -3678deg; }
+}
+
+@keyframes roll-out-cart {
+  from { rotate: -4056deg; }
+  to { rotate: -5393deg; }
+}
+
+/* Яблоко исчезает здесь и сразу появляется в следующем блоке */
+@keyframes hand-off {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Телефон: грузовик проезжает мимо, на кочке яблоко выпрыгивает сзади и катится по дороге */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .road .convoy {
+    translate: calc(-520 * var(--px-m)) 0;
+  }
+
+  .road__apple {
+    --fly-x: calc(120 * var(--px-m));
+    --fly-y: calc(-30 * var(--px-m));
+    --fly-r: 0deg;
+    --fly-s: 100%;
+    translate: calc(-520 * var(--px-m)) 0;
+  }
+
+  @container style(--loop: on) {
+    .road .convoy {
+      animation: pass-m 6240ms 0ms linear both;
+    }
+
+    .road__apple {
+      animation:
+        ride-m 2040ms 0ms linear both,
+        roll-out-x-m 2400ms 2040ms linear both,
+        roll-out-y-m 2400ms 2040ms both,
+        roll-out-r-m 2400ms 2040ms linear both,
+        roll-out-squash-m 2400ms 2040ms both,
+        hand-off 1ms 4440ms both;
+    }
+
+    .road .truck__body {
+      animation: bump-m 600ms 1860ms;
+    }
+
+    .road .truck__wheel {
+      animation: roll-m 6240ms 0ms linear both;
+    }
+  }
+}
+
+/* Грузовик проезжает через экран */
+@keyframes pass-m {
+  from { translate: calc(-520 * var(--px-m)) 0; }
+  to { translate: calc(520 * var(--px-m)) 0; }
+}
+
+/* Яблоко едет в кузове */
+@keyframes ride-m {
+  from { translate: calc(-520 * var(--px-m)) 0; }
+  to { translate: calc(-180 * var(--px-m)) 0; }
+}
+
+/* Колёса */
+@keyframes roll-m {
+  from { rotate: 0deg; }
+  to { rotate: -2560deg; }
+}
+
+/* Кузов подпрыгивает на кочке */
+@keyframes bump-m {
+  0% { rotate: 0deg; translate: 0 0; animation-timing-function: ease-in; }
+  10% { rotate: 1deg; translate: 0 3px; animation-timing-function: ease-out; }
+  35% { rotate: -5deg; translate: 0 -10px; animation-timing-function: ease-in; }
+  65% { rotate: 2deg; translate: 0 4px; animation-timing-function: ease-out; }
+  85% { rotate: -1deg; translate: 0 -1px; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+
+/* Яблоко выпрыгивает, два раза отскакивает и катится */
+@keyframes roll-out-x-m {
+  from { --fly-x: calc(120 * var(--px-m)); }
+  to { --fly-x: calc(220 * var(--px-m)); }
+}
+
+@keyframes roll-out-y-m {
+  0% { --fly-y: calc(-30 * var(--px-m)); animation-timing-function: ease-out; }
+  16% { --fly-y: calc(-72 * var(--px-m)); animation-timing-function: ease-in; }
+  36% { --fly-y: calc(-1 * var(--px-m)); animation-timing-function: ease-out; }
+  47% { --fly-y: calc(-32 * var(--px-m)); animation-timing-function: ease-in; }
+  59% { --fly-y: calc(-7 * var(--px-m)); animation-timing-function: ease-out; }
+  64% { --fly-y: calc(-16 * var(--px-m)); animation-timing-function: ease-in; }
+  70% { --fly-y: calc(-9 * var(--px-m)); animation-timing-function: ease-in-out; }
+  100% { --fly-y: calc(4 * var(--px-m)); }
+}
+
+@keyframes roll-out-r-m {
+  0% { --fly-r: 0deg; }
+  36% { --fly-r: 90deg; }
+  100% { --fly-r: 170deg; }
+}
+
+/* Сплющивается от ударов о дорогу */
+@keyframes roll-out-squash-m {
+  0%, 35% { --fly-sx: 100%; --fly-sy: 100%; }
+  36% { --fly-sx: 112%; --fly-sy: 88%; animation-timing-function: ease-out; }
+  40% { --fly-sx: 97%; --fly-sy: 103%; animation-timing-function: ease-in-out; }
+  46%, 58% { --fly-sx: 100%; --fly-sy: 100%; }
+  59% { --fly-sx: 106%; --fly-sy: 94%; animation-timing-function: ease-out; }
+  63%, 100% { --fly-sx: 100%; --fly-sy: 100%; }
+}

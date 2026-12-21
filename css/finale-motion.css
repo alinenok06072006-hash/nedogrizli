@@ -1,0 +1,180 @@
+/* Блок 9. Анимации.
+   Плашку обгрызают, огрызок прыгает по тарелкам и остаётся на последней */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика плашка целая, тарелки пустые */
+  .finale__chunk {
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: 100%;
+  }
+
+  .finale__core {
+    transform-origin: bottom;
+    scale: 0;
+  }
+
+  .finale__apple {
+    --fly-x: calc(-360 * var(--px));
+    --fly-y: calc(-60 * var(--px));
+    transform-origin: bottom;
+    transform:
+      translate(var(--fly-x), var(--fly-y))
+      scale(var(--fly-sx), var(--fly-sy));
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .finale {
+    animation: loop var(--cycle) calc(var(--start-finale) - var(--loop-off)) infinite;
+  }
+
+  /* Плашку обгрызают один раз */
+  .poster:has(.apple__pick:checked) .finale__banner {
+    animation: banner-gnaw 1800ms calc(var(--start-finale) - 1320ms);
+  }
+
+  .poster:has(.apple__pick:checked) .finale__chunk {
+    animation: chomp 192ms ease-in both;
+  }
+
+  .poster:has(.apple__pick:checked) .finale__chunk--top { animation-delay: calc(var(--start-finale) - 1236ms); }
+  .poster:has(.apple__pick:checked) .finale__chunk--right { animation-delay: calc(var(--start-finale) - 876ms); }
+  .poster:has(.apple__pick:checked) .finale__chunk--bottom { animation-delay: calc(var(--start-finale) - 516ms); }
+  .poster:has(.apple__pick:checked) .finale__chunk--left { animation-delay: calc(var(--start-finale) - 156ms); }
+
+  @container style(--loop: on) {
+    .finale__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        hop-x 6000ms 0ms linear both,
+        hop-y 6000ms 0ms both,
+        hop-squash 6000ms 0ms both;
+    }
+
+    .finale__apple-art {
+      animation:
+        hop-flip 6000ms 0ms linear both,
+        core-gone 360ms 10080ms ease-in forwards;
+    }
+
+    .finale__core {
+      animation:
+        core-pop 360ms 1800ms both,
+        core-gone 360ms 9840ms ease-in forwards;
+    }
+
+    .finale__core--middle { animation-delay: 3600ms, 9960ms; }
+    .finale__core--right { animation: none; }
+  }
+}
+
+/* Прыжки по тарелкам */
+@keyframes hop-x {
+  0% { --fly-x: calc(-360 * var(--px)); }
+  12%, 30% { --fly-x: 0px; }
+  42%, 60% { --fly-x: calc(399 * var(--px)); }
+  72%, 100% { --fly-x: calc(796 * var(--px)); }
+}
+
+@keyframes hop-y {
+  0% { --fly-y: calc(-60 * var(--px)); animation-timing-function: ease-out; }
+  6% { --fly-y: calc(-180 * var(--px)); animation-timing-function: ease-in; }
+  12% { --fly-y: 0px; }
+  30% { --fly-y: 0px; animation-timing-function: ease-out; }
+  36% { --fly-y: calc(-180 * var(--px)); animation-timing-function: ease-in; }
+  42% { --fly-y: calc(-10 * var(--px)); }
+  60% { --fly-y: calc(-10 * var(--px)); animation-timing-function: ease-out; }
+  66% { --fly-y: calc(-190 * var(--px)); animation-timing-function: ease-in; }
+  72%, 100% { --fly-y: calc(-11 * var(--px)); }
+}
+
+/* Кувырок в прыжке */
+@keyframes hop-flip {
+  0% { rotate: -360deg; }
+  12%, 30% { rotate: 0deg; }
+  42%, 60% { rotate: 360deg; }
+  72%, 100% { rotate: 720deg; }
+}
+
+/* Сплющивается при приземлении */
+@keyframes hop-squash {
+  0%, 11% { --fly-sx: 94%; --fly-sy: 106%; }
+  12% { --fly-sx: 120%; --fly-sy: 80%; }
+  15% { --fly-sx: 94%; --fly-sy: 106%; }
+  18%, 26% { --fly-sx: 100%; --fly-sy: 100%; }
+  29% { --fly-sx: 116%; --fly-sy: 84%; }
+  30% { --fly-sx: 90%; --fly-sy: 112%; }
+  36%, 41% { --fly-sx: 96%; --fly-sy: 104%; }
+  42% { --fly-sx: 120%; --fly-sy: 80%; }
+  45% { --fly-sx: 94%; --fly-sy: 106%; }
+  48%, 56% { --fly-sx: 100%; --fly-sy: 100%; }
+  59% { --fly-sx: 116%; --fly-sy: 84%; }
+  60% { --fly-sx: 90%; --fly-sy: 112%; }
+  66%, 71% { --fly-sx: 96%; --fly-sy: 104%; }
+  72% { --fly-sx: 120%; --fly-sy: 80%; }
+  75% { --fly-sx: 94%; --fly-sy: 106%; }
+  78%, 100% { --fly-sx: 100%; --fly-sy: 100%; }
+}
+
+/* Огрызок появляется на тарелке */
+@keyframes core-pop {
+  0% { scale: 0; animation-timing-function: ease-out; }
+  60% { scale: 115%; animation-timing-function: ease-in-out; }
+  100% { scale: 100%; }
+}
+
+/* Огрызок исчезает */
+@keyframes core-gone {
+  0% { scale: 100%; transform-origin: bottom; }
+  40% { scale: 112% 90%; }
+  100% { scale: 0; transform-origin: bottom; }
+}
+
+/* Телефон: огрызок падает на тарелку сверху */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .finale__apple {
+    --fly-x: 0px;
+    --fly-y: calc(-300 * var(--px));
+  }
+
+  @container style(--loop: on) {
+    .finale__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        drop-on-plate 1800ms 0ms both,
+        plate-squash 1800ms 0ms both;
+    }
+
+    .finale__apple-art {
+      animation:
+        plate-flip 1800ms 0ms both,
+        core-gone 360ms 10080ms ease-in forwards;
+    }
+
+    .finale__core {
+      animation: none;
+    }
+  }
+}
+
+/* Огрызок падает на тарелку */
+@keyframes drop-on-plate {
+  0% { --fly-y: calc(-300 * var(--px)); animation-timing-function: ease-in; }
+  40% { --fly-y: 0px; animation-timing-function: ease-out; }
+  50% { --fly-y: calc(-30 * var(--px)); animation-timing-function: ease-in; }
+  60%, 100% { --fly-y: 0px; }
+}
+
+@keyframes plate-flip {
+  0% { rotate: -360deg; animation-timing-function: ease-out; }
+  40%, 100% { rotate: 0deg; }
+}
+
+@keyframes plate-squash {
+  0%, 39% { --fly-sx: 94%; --fly-sy: 106%; }
+  40% { --fly-sx: 120%; --fly-sy: 80%; }
+  45% { --fly-sx: 96%; --fly-sy: 104%; }
+  59% { --fly-sx: 100%; --fly-sy: 100%; }
+  60% { --fly-sx: 110%; --fly-sy: 90%; }
+  66%, 100% { --fly-sx: 100%; --fly-sy: 100%; }
+}

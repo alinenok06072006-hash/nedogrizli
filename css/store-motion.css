@@ -1,0 +1,162 @@
+/* Блок 4. Анимации.
+   Яблоко падает на полку, отскакивает, катится и попадает в тележку. Тележка его увозит */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика тележка ждёт за правым краем */
+  .trolley {
+    transform-origin: bottom;
+    translate: calc(1239 * var(--px)) 0;
+  }
+
+  .trolley__apple {
+    opacity: 0;
+    transform:
+      translate(var(--fly-x), var(--fly-y))
+      scale(var(--fly-s)) scale(var(--fly-sx), var(--fly-sy))
+      rotate(var(--fly-r));
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .store {
+    animation: loop var(--cycle) calc(var(--start-store) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .trolley {
+      animation:
+        trolley-drive 5650ms 1645ms linear both,
+        trolley-catch 480ms 3226ms both,
+        trolley-boost 2400ms 3706ms ease-in forwards;
+    }
+
+    .trolley__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        fall-x 3226ms 0ms linear both,
+        fall-y 3226ms 0ms both,
+        fall-r 3226ms 0ms linear both,
+        fall-s 3226ms 0ms both,
+        fall-squash 3226ms 0ms both;
+    }
+  }
+}
+
+/* Яблоко появляется */
+@keyframes hand-on {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Полёт по горизонтали */
+@keyframes fall-x {
+  0% { --fly-x: calc(-1246 * var(--px)); }
+  51% { --fly-x: calc(-861 * var(--px)); }
+  100% { --fly-x: 0px; }
+}
+
+/* Полёт по вертикали с отскоками от полки */
+@keyframes fall-y {
+  0% { --fly-y: calc(-1639 * var(--px)); animation-timing-function: ease-in; }
+  42% { --fly-y: calc(-523 * var(--px)); animation-timing-function: ease-out; }
+  50% { --fly-y: calc(-568 * var(--px)); animation-timing-function: ease-in; }
+  58% { --fly-y: calc(-523 * var(--px)); animation-timing-function: ease-out; }
+  62% { --fly-y: calc(-535 * var(--px)); animation-timing-function: ease-in; }
+  66% { --fly-y: calc(-523 * var(--px)); animation-timing-function: linear; }
+  74% { --fly-y: calc(-523 * var(--px)); animation-timing-function: ease-in; }
+  100% { --fly-y: 0px; }
+}
+
+/* Вращение */
+@keyframes fall-r {
+  from { --fly-r: 93deg; }
+  to { --fly-r: 720deg; }
+}
+
+/* Яблоко уменьшается до своего размера */
+@keyframes fall-s {
+  0% { --fly-s: 130%; }
+  42%, 100% { --fly-s: 100%; }
+}
+
+/* Сплющивается от ударов о полку */
+@keyframes fall-squash {
+  0%, 41% { --fly-sx: 100%; --fly-sy: 100%; }
+  42% { --fly-sx: 116%; --fly-sy: 84%; animation-timing-function: ease-out; }
+  45% { --fly-sx: 96%; --fly-sy: 104%; animation-timing-function: ease-in-out; }
+  48% { --fly-sx: 100%; --fly-sy: 100%; }
+  57% { --fly-sx: 100%; --fly-sy: 100%; }
+  58% { --fly-sx: 108%; --fly-sy: 92%; animation-timing-function: ease-out; }
+  60%, 100% { --fly-sx: 100%; --fly-sy: 100%; }
+}
+
+/* Тележка едет справа налево */
+@keyframes trolley-drive {
+  from { translate: calc(1239 * var(--px)) 0; }
+  to { translate: calc(-520 * var(--px)) 0; }
+}
+
+/* Тележка ускоряется */
+@keyframes trolley-boost {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-400 * var(--px))); }
+}
+
+/* Тележка качается, поймав яблоко */
+@keyframes trolley-catch {
+  0% { rotate: 0deg; scale: 100%; }
+  20% { rotate: 3deg; scale: 100% 96%; animation-timing-function: ease-out; }
+  55% { rotate: -2deg; scale: 100% 101%; animation-timing-function: ease-in-out; }
+  80% { rotate: 1deg; scale: 100%; }
+  100% { rotate: 0deg; scale: 100%; }
+}
+
+/* Телефон: яблоко падает с дороги сразу в тележку */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .trolley {
+    translate: calc(270 * var(--px-m)) 0;
+  }
+
+  @container style(--loop: on) {
+    .trolley {
+      animation:
+        trolley-drive-m 5148ms 300ms linear both,
+        trolley-catch 480ms 1740ms both,
+        trolley-boost-m 2400ms 2220ms ease-in forwards;
+    }
+
+    .trolley__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        fall-x-m 1740ms 0ms linear both,
+        fall-y-m 1740ms 0ms ease-in both,
+        fall-r-m 1740ms 0ms linear both;
+    }
+  }
+}
+
+/* Падение в тележку */
+@keyframes fall-x-m {
+  0% { --fly-x: calc(-232 * var(--px-m)); }
+  17% { --fly-x: calc(-220 * var(--px-m)); }
+  100% { --fly-x: 0px; }
+}
+
+@keyframes fall-y-m {
+  from { --fly-y: calc(-913 * var(--px-m)); }
+  to { --fly-y: 0px; }
+}
+
+@keyframes fall-r-m {
+  from { --fly-r: 170deg; }
+  to { --fly-r: 360deg; }
+}
+
+@keyframes trolley-drive-m {
+  from { translate: calc(270 * var(--px-m)) 0; }
+  to { translate: calc(-302 * var(--px-m)) 0; }
+}
+
+@keyframes trolley-boost-m {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100 * var(--px-m))); }
+}

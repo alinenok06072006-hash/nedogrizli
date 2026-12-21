@@ -1,0 +1,44 @@
+/* Блок 4. Магазин: тележка с яблоком */
+
+.store {
+  padding: calc(222 * var(--px)) 0 calc(18 * var(--px)) calc(41 * var(--px));
+  background: linear-gradient(var(--c-slate) calc(565 * var(--px)), var(--c-floor) 0);
+}
+
+.trolley {
+  display: grid;
+  width: calc(var(--trolley-width) * var(--px));
+}
+
+.trolley img {
+  grid-area: 1 / 1;
+}
+
+/* Тележка рисуется поверх яблока */
+.trolley__body {
+  position: relative;
+  width: 100%;
+}
+
+.trolley__apple {
+  align-self: start;
+  width: calc(var(--apple-small-width) * var(--px));
+  margin: calc(133 * var(--px)) 0 0 calc(172 * var(--px));
+}
+
+/* Телефон */
+@media (width < 768px) {
+  .store {
+    padding: calc(57 * var(--px-m)) 0 calc(29 * var(--px-m)) calc(57 * var(--px-m));
+    background: linear-gradient(var(--c-slate) calc(253 * var(--px-m)), var(--c-floor) 0);
+  }
+
+  .trolley {
+    width: calc(var(--trolley-width-m) * var(--px-m));
+  }
+
+  .trolley__apple {
+    width: calc(var(--apple-width-m) * var(--px-m));
+    margin: calc(51 * var(--px-m)) 0 0 calc(49 * var(--px-m));
+  }
+}

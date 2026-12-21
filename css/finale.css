@@ -1,0 +1,160 @@
+/* Блок 9. Финал: плашка с названием, столики с огрызками, подпись */
+
+.finale {
+  padding: calc(97 * var(--px)) 0 calc(37 * var(--px));
+  background: var(--c-apple);
+}
+
+/* Плашка */
+.finale__banner {
+  display: grid;
+  width: calc(var(--sign-width) * var(--px));
+  margin-left: calc(83 * var(--px));
+}
+
+.finale__banner > * {
+  grid-area: 1 / 1;
+}
+
+.finale__plate {
+  width: 100%;
+}
+
+.finale__title {
+  place-self: center;
+  margin-left: calc(18 * var(--px));
+  color: var(--c-slate);
+  font-size: calc(79 * var(--px));
+  letter-spacing: calc(2 * var(--px));
+  text-transform: uppercase;
+}
+
+/* Зал кафе */
+.finale__hall {
+  display: grid;
+  height: calc(483 * var(--px));
+  margin: calc(96 * var(--px)) calc(42 * var(--px)) 0 calc(44 * var(--px));
+  overflow: clip;
+  background: var(--c-paper);
+}
+
+.finale__hall > * {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.finale__chair {
+  width: calc(var(--chair-width) * var(--px));
+  margin: calc(131 * var(--px)) 0 0 calc(42 * var(--px));
+}
+
+.finale__chair--middle {
+  margin: calc(139 * var(--px)) 0 0 calc(461 * var(--px));
+}
+
+.finale__chair--right {
+  margin-left: calc(969 * var(--px));
+}
+
+.finale__table {
+  width: calc(var(--table-width) * var(--px));
+  margin: calc(178 * var(--px)) 0 0 calc(20 * var(--px));
+}
+
+.finale__table--middle {
+  margin: calc(168 * var(--px)) 0 0 calc(419 * var(--px));
+}
+
+.finale__table--right {
+  margin: calc(167 * var(--px)) 0 0 calc(816 * var(--px));
+}
+
+/* Подпись */
+.finale__credits {
+  margin-top: calc(177 * var(--px));
+  padding-right: calc(40 * var(--px));
+  color: var(--c-paper);
+  font: 700 calc(24 * var(--px)) / calc(28 * var(--px)) var(--font-text);
+  text-align: right;
+}
+
+/* Кусочки плашки, которые откусят в анимации */
+.finale__chunk {
+  scale: 0;
+}
+
+/* Огрызки на тарелках */
+.finale__core {
+  width: calc(var(--plate-core-width) * var(--px));
+  margin: calc(178 * var(--px)) 0 0 calc(151 * var(--px));
+}
+
+.finale__core--middle {
+  margin: calc(168 * var(--px)) 0 0 calc(550 * var(--px));
+}
+
+.finale__core--right {
+  margin: calc(167 * var(--px)) 0 0 calc(947 * var(--px));
+}
+
+/* Прыгающий огрызок, есть только в анимации */
+.finale__apple {
+  justify-self: start;
+  width: calc(var(--plate-core-width) * var(--px));
+  margin: calc(178 * var(--px)) 0 0 calc(151 * var(--px));
+  opacity: 0;
+}
+
+.finale__apple-art {
+  display: block;
+  width: 100%;
+}
+
+/* Телефон: один столик */
+@media (width < 768px) {
+  .finale {
+    padding: calc(34 * var(--px-m)) 0 calc(19 * var(--px-m));
+  }
+
+  .finale__banner {
+    --px: calc(var(--px-m) * var(--sign-width-m) / var(--sign-width));
+    margin-left: calc(9 * var(--px-m));
+  }
+
+  .finale__hall {
+    height: calc(325 * var(--px-m));
+    margin: calc(37 * var(--px-m)) calc(10 * var(--px-m)) 0 calc(11 * var(--px-m));
+  }
+
+  .finale__chair--middle,
+  .finale__chair--right,
+  .finale__table--middle,
+  .finale__table--right,
+  .finale__core--middle,
+  .finale__core--right {
+    display: none;
+  }
+
+  .finale__chair {
+    --px: calc(var(--px-m) * var(--chair-width-m) / var(--chair-width));
+    margin: calc(84 * var(--px-m)) 0 0 calc(43 * var(--px-m));
+  }
+
+  .finale__table {
+    --px: calc(var(--px-m) * var(--table-width-m) / var(--table-width));
+    margin: calc(106 * var(--px-m)) 0 0 calc(14 * var(--px-m));
+  }
+
+  .finale__core,
+  .finale__apple {
+    --px: calc(var(--px-m) * var(--plate-core-width-m) / var(--plate-core-width));
+    margin: calc(119 * var(--px-m)) 0 0 calc(115 * var(--px-m));
+  }
+
+  .finale__credits {
+    margin-top: calc(87 * var(--px-m));
+    padding-right: calc(10 * var(--px-m));
+    font-size: calc(10 * var(--px-m));
+    line-height: calc(13 * var(--px-m));
+  }
+}

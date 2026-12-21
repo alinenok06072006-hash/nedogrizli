@@ -1,0 +1,91 @@
+/* Блок 7. Лапы и рюкзак */
+
+.grab {
+  overflow-x: clip;
+  padding: calc(251 * var(--px)) 0 calc(280 * var(--px));
+  background: var(--c-fruit);
+}
+
+.grab__scene {
+  display: grid;
+}
+
+.grab__scene > *,
+:where(.grab__scene) img {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+/* Лапы */
+.grab__paw {
+  justify-self: start;
+  width: calc(var(--paw-width) * var(--px));
+  margin: calc(4 * var(--px)) 0 0 calc(-120 * var(--px));
+}
+
+.grab__paw--right {
+  justify-self: end;
+  margin: calc(14 * var(--px)) calc(-124 * var(--px)) 0 0;
+  scale: -1 1;
+}
+
+/* Рюкзак рисуется поверх лап */
+.grab__backpack {
+  position: relative;
+  justify-self: start;
+  width: calc(var(--backpack-width) * var(--px));
+  margin-left: calc(342 * var(--px));
+}
+
+/* Открытый рюкзак и огрызок появляются только в анимации */
+.grab__backpack--open {
+  width: calc(var(--backpack-open-width) * var(--px));
+  margin: calc(-3 * var(--px)) 0 0 calc(242 * var(--px));
+  opacity: 0;
+}
+
+.grab__core {
+  justify-self: start;
+  width: calc(var(--core-width) * var(--px));
+  margin: calc(-92 * var(--px)) 0 0 calc(561 * var(--px));
+  opacity: 0;
+}
+
+/* Телефон: лапы висят над рюкзаком под углом. Их размер уменьшен с 449 до 173 */
+@media (width < 768px) {
+  .grab {
+    padding: calc(90 * var(--px-m)) 0 calc(73 * var(--px-m));
+  }
+
+  .grab__paw {
+    --px: calc(var(--px-m) * 173 / 449);
+    width: calc(var(--paw-width-m) * var(--px));
+    margin: calc(-76 * var(--px-m)) 0 0 calc(-184 * var(--px-m));
+    transform-origin: calc(300 * var(--px)) calc(320 * var(--px));
+    rotate: 16deg;
+  }
+
+  .grab__paw--right {
+    margin: calc(-75 * var(--px-m)) calc(-181 * var(--px-m)) 0 0;
+    transform-origin: calc(550 * var(--px)) calc(320 * var(--px));
+    rotate: -16deg;
+    scale: none;
+  }
+
+  .grab__backpack,
+  .grab__core {
+    --px: calc(var(--px-m) * var(--backpack-width-m) / var(--backpack-width));
+  }
+
+  .grab__backpack {
+    margin: calc(191 * var(--px-m)) 0 0 calc(26 * var(--px-m));
+  }
+
+  .grab__backpack--open {
+    margin: calc(190 * var(--px-m)) 0 0 calc(-17 * var(--px-m));
+  }
+
+  .grab__core {
+    margin: calc(151 * var(--px-m)) 0 0 calc(121 * var(--px-m));
+  }
+}

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Недогризли — история одного яблока</title>
+  <meta name="description" content="Веб-плакат «Недогризли»: история одного яблока — от яблони до последнего укуса.">
+
+  <link rel="preload" href="fonts/aventura-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/hero-motion.css">
+  <link rel="stylesheet" href="css/road.css">
+  <link rel="stylesheet" href="css/road-motion.css">
+  <link rel="stylesheet" href="css/market.css">
+  <link rel="stylesheet" href="css/market-motion.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/store-motion.css">
+  <link rel="stylesheet" href="css/wash.css">
+  <link rel="stylesheet" href="css/wash-motion.css">
+  <link rel="stylesheet" href="css/mouth.css">
+  <link rel="stylesheet" href="css/mouth-motion.css">
+  <link rel="stylesheet" href="css/grab.css">
+  <link rel="stylesheet" href="css/grab-motion.css">
+  <link rel="stylesheet" href="css/run.css">
+  <link rel="stylesheet" href="css/run-motion.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <link rel="stylesheet" href="css/finale-motion.css">
+</head>
+<body>
+  <main class="poster">
+
+    <!-- Блок 1. Сад -->
+    <section class="hero" aria-labelledby="hero-title">
+
+      <header class="hero__header">
+        <!-- Плашка с названием. Куски banner__chunk «откусываются» в анимации -->
+        <svg class="banner" viewBox="0 0 1182 403" aria-hidden="true">
+          <g class="banner__plate" fill="#516382">
+            <path d="M32 173L0 88L41 87L141 68L219 50L526 41L928 2L963 28L997 0L1145 3L1145 54L1182 139L1145 154L1135 186L1170 225L1145 283L677 309C653 318 604 336 593 336C583 336 550 321 534 313L339 344L274 321L98 353L75 283L0 268L18 225Z"/>
+            <polygon class="banner__chunk banner__chunk--top" points="928,2 997,0 963,36"/>
+            <polygon class="banner__chunk banner__chunk--right" points="1182,139 1139,152 1129,186 1170,225"/>
+            <polygon class="banner__chunk banner__chunk--bottom" points="339,344 274,315 98,353"/>
+            <polygon class="banner__chunk banner__chunk--left" points="0,268 24,225 38,173 0,88"/>
+          </g>
+
+          <g fill="#516382">
+            <polygon class="banner__spike" points="0,44 62,56 24,21"/>
+            <polygon class="banner__spike" points="94,0 94,44 46,0"/>
+            <polygon class="banner__spike" points="1157,369 1110,333 1127,394"/>
+            <polygon class="banner__spike" points="1086,403 1064,333 1046,403"/>
+          </g>
+        </svg>
+
+        <hgroup class="hero__heading">
+          <h1 class="hero__title" id="hero-title">Недогризли</h1>
+          <p class="hero__subtitle">История одного яблока</p>
+        </hgroup>
+      </header>
+
+      <div class="hero__garden">
+        <img class="hero__tree hero__tree--right" src="img/tree-right.svg" width="712" height="798" alt="Правая яблоня">
+        <picture>
+          <source media="(width < 768px)" srcset="img/fence-mobile.svg" width="177" height="85">
+          <img class="hero__fence" src="img/fence.svg" width="919" height="187" alt="Синий забор">
+        </picture>
+        <picture>
+          <source media="(width < 768px)" srcset="img/tree-mobile.svg" width="327" height="361">
+          <img class="hero__tree hero__tree--left" src="img/tree-left.svg" width="794" height="934" alt="Левая яблоня">
+        </picture>
+      </div>
+
+      <div class="hero__lawn">
+        <div class="convoy">
+
+          <div class="cart">
+            <!-- Яблоко — это кнопка: клик по нему запускает всю историю -->
+            <label class="apple" for="apple-pick">
+              <input class="apple__pick visually-hidden" id="apple-pick" type="radio" name="apple">
+              <span class="visually-hidden">Сорвать яблоко</span>
+              <svg class="apple__fruit" viewBox="0 0 200 174" aria-hidden="true">
+                <g class="apple__body">
+                  <polygon points="0,111 34,156 53,165 79,174 95,174 139,170 200,113 190,45 139,26 106,34 95,20 53,14 10,40" fill="#fe2200"/>
+                  <polygon points="105,0 105,48 124,0"/>
+                </g>
+              </svg>
+            </label>
+            <div class="cart__crate"></div>
+            <div class="cart__wheels">
+              <img class="cart__wheel" src="img/cart-wheel-rear.svg" width="60" height="60" alt="">
+              <img class="cart__wheel" src="img/cart-wheel-front.svg" width="60" height="60" alt="">
+            </div>
+          </div>
+
+          <div class="convoy__hitch"></div>
+
+          <!-- Грузовик -->
+          <svg class="truck" viewBox="0 0 508 278" role="img" aria-label="Красный грузовик">
+            <g class="truck__body">
+              <polygon points="356,24 229,14 65,0 0,55 29,218 399,211" fill="#fe2200"/>
+              <polygon points="466,96 366,80 379,211 489,213 497,160" fill="#fe2200"/>
+              <polygon points="455,106 384,98 394,144 476,148" fill="#fff"/>
+              <polygon points="496,175 476,179 471,189 493,195" fill="#ffd600"/>
+              <polygon points="501,209 19,209 14,243 508,243"/>
+            </g>
+            <g class="truck__wheel">
+              <circle cx="396" cy="234" r="44"/>
+              <polygon points="416,245 417,228 393,214 377,228 382,248 400,253" fill="#fff"/>
+            </g>
+            <g class="truck__wheel">
+              <circle cx="119" cy="234" r="44"/>
+              <polygon points="106,215 98,230 114,253 134,247 138,226 124,215" fill="#fff"/>
+            </g>
+          </svg>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Блок 2. Дорога -->
+    <section class="road" aria-labelledby="road-title">
+      <h2 class="visually-hidden" id="road-title">Дорога на рынок</h2>
+      <!-- Яблоко едет отдельно от прицепа, чтобы могло из него выпасть -->
+      <img class="road__apple" src="img/apple-small.svg" width="162" height="144" alt="Яблоко выпало на дорогу">
+
+      <div class="convoy convoy--reverse">
+
+        <!-- Тот же грузовик, повёрнутый влево -->
+        <svg class="truck" viewBox="0 0 508 278" role="img" aria-label="Красный грузовик">
+          <g class="truck__body">
+            <polygon points="152,24 279,14 443,0 508,55 479,218 109,211" fill="#fe2200"/>
+            <polygon points="42,96 142,80 129,211 19,213 11,160" fill="#fe2200"/>
+            <polygon points="53,106 124,98 114,144 32,148" fill="#fff"/>
+            <polygon points="12,175 32,179 37,189 15,195" fill="#ffd600"/>
+            <polygon points="7,209 489,209 494,243 0,243"/>
+          </g>
+          <g class="truck__wheel">
+            <circle cx="112" cy="234" r="44"/>
+            <polygon points="92,245 91,228 115,214 131,228 126,248 108,253" fill="#fff"/>
+          </g>
+          <g class="truck__wheel">
+            <circle cx="389" cy="234" r="44"/>
+            <polygon points="402,215 410,230 394,253 374,247 370,226 384,215" fill="#fff"/>
+          </g>
+        </svg>
+
+        <div class="convoy__hitch"></div>
+
+        <div class="cart cart--reverse">
+          <div class="cart__crate"></div>
+          <div class="cart__wheels">
+            <img class="cart__wheel" src="img/cart-wheel-rear.svg" width="60" height="60" alt="">
+            <img class="cart__wheel" src="img/cart-wheel-front.svg" width="60" height="60" alt="">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Блок 3. Рынок -->
+    <section class="market" aria-labelledby="market-title">
+      <h2 class="visually-hidden" id="market-title">Рынок</h2>
+      <div class="market__stalls">
+        <svg class="market__pile market__pile--apples" viewBox="0 0 378 335" role="img" aria-label="Лоток с зелёными яблоками">
+          <g fill="#08c42a">
+            <polygon class="market__fruit" points="141,234 148,213 160,198 161,148 125,118 78,141 77,191 105,207 120,234"/>
+            <polygon class="market__fruit" points="272,110 250,115 231,113 188,137 180,184 225,212 267,187 266,155 283,128"/>
+            <polygon class="market__fruit" points="342,236 326,221 308,213 283,170 301,126 353,124 377,168 360,195 361,226"/>
+            <polygon class="market__fruit" points="30,230 14,215 -4,207 -29,164 -11,120 41,118 65,162 48,189 49,220"/>
+            <polygon class="market__fruit" points="254,219 252,241 244,258 254,307 297,328 337,294 325,245 294,237 274,213"/>
+            <polygon class="market__fruit" points="39,12 59,21 78,22 116,55 114,102 65,121 28,88 35,57 24,28"/>
+            <polygon class="market__fruit" points="-6,263 10,283 17,303 64,335 116,318 121,259 74,228 42,246 6,243"/>
+            <polygon class="market__fruit" points="328,1 313,16 295,24 271,68 290,112 342,112 365,68 347,41 347,10"/>
+            <polygon class="market__fruit" points="180,213 168,232 153,244 141,292 169,330 220,318 232,269 208,248 200,218"/>
+            <polygon class="market__fruit" points="152,13 145,34 133,49 131,99 168,130 215,106 215,57 187,41 173,13"/>
+          </g>
+        </svg>
+        <svg class="market__pile market__pile--bananas" viewBox="0 0 433 264" role="img" aria-label="Лоток с бананами">
+          <g fill="#ffd600">
+            <polygon class="market__fruit" points="321,146 277,178 275,192 365,166 415,79 385,33 363,28 337,3 327,12 354,38 349,55 357,82"/>
+            <polygon class="market__fruit" points="300,216 244,206 232,216 318,264 420,238 432,182 420,162 420,123 406,123 406,162 389,171 375,196"/>
+            <polygon class="market__fruit" points="188,91 135,82 123,91 204,136 301,111 313,59 301,39 301,3 288,3 288,39 272,48 259,72"/>
+            <polygon class="market__fruit" points="209,168 260,159 272,168 193,212 99,188 87,136 99,117 99,82 111,82 111,117 127,126 140,149"/>
+            <polygon class="market__fruit" points="180,47 230,64 243,57 172,1 75,9 55,58 63,78 57,113 70,115 76,80 93,74 109,54"/>
+            <polygon class="market__fruit" points="44,134 43,77 31,66 0,159 45,255 102,257 120,241 158,234 155,220 117,227 105,212 78,203"/>
+          </g>
+        </svg>
+        <svg class="market__pile market__pile--oranges" viewBox="0 0 386 305" role="img" aria-label="Лоток с апельсинами">
+          <g fill="#ff7f00">
+            <polygon class="market__fruit" points="26,222 26,258 46,288 98,300 131,258 120,222 62,195"/>
+            <polygon class="market__fruit" points="309,217 309,254 328,283 382,295 414,254 403,217 345,190"/>
+            <polygon class="market__fruit" points="77,74 40,74 11,95 1,148 43,179 79,168 105,109"/>
+            <polygon class="market__fruit" points="405,169 429,142 435,108 404,63 352,72 335,106 360,165"/>
+            <polygon class="market__fruit" points="234,191 266,209 301,205 337,164 315,116 278,108 227,147"/>
+            <polygon class="market__fruit" points="277,250 256,220 223,207 172,228 170,281 200,304 263,292"/>
+            <polygon class="market__fruit" points="216,54 195,24 162,11 111,32 109,85 139,108 202,96"/>
+            <polygon class="market__fruit" points="104,166 124,197 156,211 207,192 212,139 182,115 119,124"/>
+            <polygon class="market__fruit" points="238,29 239,65 259,94 312,105 344,63 332,26 273,1"/>
+          </g>
+        </svg>
+        <!-- Лотки для телефона -->
+        <svg class="market__pile market__pile--bananas-m" viewBox="0 0 320 250" role="img" aria-label="Лоток с бананами">
+          <g fill="#ffd600">
+            <polygon class="market__fruit" points="224,119 190,136 188,146 252,137 296,82 280,47 265,41 250,21 242,27 258,47 253,59 255,78"/>
+            <polygon class="market__fruit" points="270,158 296,128 307,128 281,191 214,223 183,199 181,183 164,162 172,156 188,176 202,174 220,181"/>
+            <polygon class="market__fruit" points="138,71 101,63 92,69 149,103 218,89 228,52 220,38 221,12 212,12 211,38 199,43 189,60"/>
+            <polygon class="market__fruit" points="145,121 182,114 190,120 134,152 66,136 58,100 66,87 65,62 74,62 75,87 86,93 96,109"/>
+            <polygon class="market__fruit" points="108,45 143,57 152,52 103,12 34,18 20,52 26,67 22,91 31,93 35,68 47,64 59,50"/>
+            <polygon class="market__fruit" points="53,154 32,120 21,118 36,185 97,227 132,208 137,192 157,174 151,167 131,185 118,180 98,184"/>
+          </g>
+        </svg>
+        <svg class="market__pile market__pile--apples-m" viewBox="0 250 320 251" role="img" aria-label="Лоток с зелёными яблоками">
+          <g fill="#08c42a">
+            <polygon class="market__fruit" points="132,404 136,390 145,380 147,346 123,325 91,340 89,374 108,385 117,404"/>
+            <polygon class="market__fruit" points="230,323 216,326 203,324 173,339 167,371 197,391 226,375 226,353 237,335"/>
+            <polygon class="market__fruit" points="280,412 270,402 258,396 242,367 255,337 290,337 305,367 293,385 293,406"/>
+            <polygon class="market__fruit" points="49,396 38,385 26,380 10,350 23,321 58,321 74,351 62,369 61,390"/>
+            <polygon class="market__fruit" points="219,396 217,410 212,422 218,455 246,470 274,448 267,415 246,409 233,392"/>
+            <polygon class="market__fruit" points="41,290 53,281 60,270 91,257 119,274 115,309 83,321 67,306 46,303"/>
+            <polygon class="market__fruit" points="32,421 42,435 47,449 78,471 113,461 118,421 86,399 64,410 40,408"/>
+            <polygon class="market__fruit" points="223,274 229,287 230,300 251,327 283,326 297,293 275,268 253,272 234,264"/>
+            <polygon class="market__fruit" points="158,391 150,403 140,411 130,443 149,470 184,462 193,430 177,415 172,394"/>
+            <polygon class="market__fruit" points="196,268 181,270 168,267 137,281 129,312 157,334 188,320 189,298 202,281"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Блок 4. Магазин -->
+    <section class="store" aria-labelledby="store-title">
+      <h2 class="visually-hidden" id="store-title">Магазин</h2>
+      <div class="trolley">
+        <!-- Яблоко стоит раньше тележки, чтобы лежать за её прутьями -->
+        <img class="trolley__apple" src="img/apple-small.svg" width="162" height="144" alt="Яблоко в тележке">
+        <picture>
+          <source media="(width < 768px)" srcset="img/trolley-mobile.svg" width="225" height="203">
+          <img class="trolley__body" src="img/trolley.svg" width="450" height="367" alt="Тележка для покупок">
+        </picture>
+      </div>
+    </section>
+
+    <!-- Блок 5. Мойка -->
+    <section class="wash" aria-labelledby="wash-title">
+      <h2 class="visually-hidden" id="wash-title">Мойка</h2>
+      <div class="wash__sink">
+        <img class="wash__shadow" src="img/silhouette.svg" width="407" height="503" alt="Пакет из магазина">
+        <img class="wash__shadow wash__shadow--far" src="img/silhouette.svg" width="407" height="503" alt="Второй пакет из магазина">
+        <img class="wash__faucet" src="img/faucet.svg" width="399" height="533" alt="Кран">
+        <picture>
+          <source media="(width < 768px)" srcset="img/water-back-mobile.svg" width="42" height="80">
+          <img class="wash__stream wash__stream--back" src="img/water-back.svg" width="181" height="186" alt="Струя воды из крана">
+        </picture>
+        <img class="wash__apple" src="img/apple-big.svg" width="312" height="272" alt="Яблоко под струёй воды">
+        <picture>
+          <source media="(width < 768px)" srcset="img/water-front-mobile.svg" width="45" height="100">
+          <img class="wash__stream wash__stream--front" src="img/water-front.svg" width="127" height="229" alt="">
+        </picture>
+      </div>
+    </section>
+
+    <!-- Блок 6. Пасть -->
+    <section class="mouth" aria-labelledby="mouth-title">
+      <h2 class="visually-hidden" id="mouth-title">Пасть</h2>
+      <div class="mouth__inside">
+        <img class="mouth__tongue" src="img/tongue.svg" width="767" height="234" alt="Язык">
+        <img class="mouth__apple" src="img/apple-big.svg" width="312" height="272" alt="Яблоко в пасти">
+        <img class="mouth__bitten" src="img/apple-bitten.svg" width="312" height="272" alt="">
+        <div class="mouth__core">
+          <svg class="mouth__rays" viewBox="0 0 350 276" aria-hidden="true">
+            <g fill="#ffd600">
+            <polygon class="mouth__ray" points="97,0 117,56 75,8"/>
+            <polygon class="mouth__ray" points="306,18 265,50 294,2"/>
+            <polygon class="mouth__ray" points="346,113 278,108 349,87"/>
+            <polygon class="mouth__ray" points="350,196 282,200 349,170"/>
+            <polygon class="mouth__ray" points="318,263 279,240 328,248"/>
+            <polygon class="mouth__ray" points="34,252 93,219 47,276"/>
+            <polygon class="mouth__ray" points="30,181 79,188 27,200"/>
+            <polygon class="mouth__ray" points="12,80 73,110 0,104"/>
+            </g>
+          </svg>
+          <img class="mouth__core-art" src="img/core.svg" width="160" height="227" alt="">
+        </div>
+        <img class="mouth__teeth" src="img/teeth-upper.svg" width="1280" height="146" alt="Верхние зубы">
+        <img class="mouth__teeth mouth__teeth--lower" src="img/teeth-lower.svg" width="1280" height="146" alt="Нижние зубы">
+        <div class="mouth__crumbs" aria-hidden="true">
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+          <span class="mouth__crumb"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 7. Лапы и рюкзак -->
+    <section class="grab" aria-labelledby="grab-title">
+      <h2 class="visually-hidden" id="grab-title">Лапы и рюкзак</h2>
+      <div class="grab__scene">
+        <picture>
+          <source media="(width < 768px)" srcset="img/paw-mobile-left.svg" width="850" height="612">
+          <img class="grab__paw" src="img/paw.svg" width="550" height="472" alt="Левая медвежья лапа">
+        </picture>
+        <picture>
+          <source media="(width < 768px)" srcset="img/paw-mobile-right.svg" width="850" height="612">
+          <img class="grab__paw grab__paw--right" src="img/paw.svg" width="550" height="472" alt="Правая медвежья лапа">
+        </picture>
+        <img class="grab__backpack" src="img/backpack.svg" width="567" height="461" alt="Красный рюкзак с яблоком на кармане">
+        <img class="grab__backpack grab__backpack--open" src="img/backpack-open.svg" width="662" height="468" alt="">
+        <img class="grab__core" src="img/core.svg" width="160" height="227" alt="">
+        <img class="grab__backpack grab__backpack--open grab__backpack--front" src="img/backpack-open-front.svg" width="662" height="468" alt="">
+      </div>
+    </section>
+    <!-- Блок 8. Медведь убегает -->
+    <section class="run" aria-labelledby="run-title">
+      <h2 class="visually-hidden" id="run-title">Медведь убегает</h2>
+      <picture>
+        <source media="(width < 768px)" srcset="img/arrow-mobile.svg" width="433" height="140">
+        <img class="run__arrow" src="img/arrow.svg" width="1246" height="324" alt="Большая белая стрелка вправо">
+      </picture>
+      <!-- Медведь: bear__still — неподвижный, bear__runner — из частей, для бега -->
+      <svg class="run__bear bear" viewBox="0 0 470 369" role="img" aria-label="Медведь в кепке бежит с рюкзаком">
+        <g class="bear__rig">
+          <polygon class="bear__still" points="427,60 406,32 390,37 357,41 339,30 324,41 329,58 303,69 303,79 203,200 136,155 101,205 72,205 59,186 38,189 0,299 7,302 13,304 22,307 27,308 61,261 126,286 190,280 209,286 265,325 295,368 324,368 390,307 381,299 341,312 307,252 341,232 401,239 450,225 470,201 467,188 463,184 458,179 443,176 414,179 386,164 395,133 435,120 417,104 411,79" fill="#834617"/>
+          <g class="bear__runner" fill="#834617">
+            <g class="bear__leg bear__leg--far" fill="#723f18">
+              <polygon points="188,240 204,216 266,214 288,238 274,322 256,338 214,338 200,322"/>
+              <g class="bear__shin">
+                <polygon points="203,314 216,298 254,298 268,314 258,374 214,374"/>
+                <g class="bear__foot">
+                  <polygon points="214,362 258,356 302,370 306,386 216,388"/>
+                </g>
+              </g>
+            </g>
+            <polygon points="427,60 406,32 390,37 376,27 345,20 339,30 324,41 329,58 303,69 286,74 190,190 150,170 138,196 152,252 190,292 268,300 307,252 341,232 372,212 386,164 395,133 435,120 417,104 411,79"/>
+            <g class="bear__leg">
+              <polygon points="188,240 204,216 266,214 288,238 274,322 256,338 214,338 200,322"/>
+              <g class="bear__shin">
+                <polygon points="203,314 216,298 254,298 268,314 258,374 214,374"/>
+                <g class="bear__foot">
+                  <polygon points="214,362 258,356 302,370 306,386 216,388"/>
+                </g>
+              </g>
+            </g>
+            <polygon class="bear__arm" points="318,190 340,160 386,164 414,179 443,176 463,184 470,201 450,225 401,239 341,232"/>
+          </g>
+          <g fill="#d9b98c">
+            <polygon points="465,64 427,59 409,79 416,105 435,121 453,108 466,90"/>
+          </g>
+          <g fill="#000">
+            <polygon points="465,64 456,63 455,76 465,82"/>
+          </g>
+          <g class="bear__cap" fill="#fe2200">
+            <polygon points="295,40 302,70 331,59 324,43 339,31 358,41 389,38 439,22 437,14 380,22 357,0 329,5 320,6 317,10 314,14"/>
+          </g>
+          <g class="bear__pack">
+            <polygon points="203,203 113,139 196,33 262,58 285,72 297,76 303,81" fill="#fe2200"/>
+          </g>
+          <g fill="#fe2200">
+            <polygon points="364,121 295,89 302,81 379,119 391,151 386,164"/>
+            <polygon points="297,228 229,171 221,176 295,241 330,239 341,231"/>
+          </g>
+          <g class="bear__pack" fill="#516382">
+            <polygon points="121,129 113,140 203,204 212,194"/>
+          </g>
+          <polygon class="bear__still" points="259,273 189,280 199,283 262,277 310,256 307,252" fill="#723f18"/>
+          <g fill="#000">
+            <polygon points="398,53 393,54 396,63 401,59"/>
+          </g>
+          <g class="bear__pack" fill="#fe2200">
+            <polygon points="186,40 194,30 212,28 304,79 287,100"/>
+          </g>
+        </g>
+      </svg>
+      <picture>
+        <source media="(width < 768px)" srcset="img/lawn-bottom-mobile.svg" width="320" height="86">
+        <img class="run__grass" src="img/lawn-bottom.svg" width="1280" height="219" alt="">
+      </picture>
+    </section>
+
+    <!-- Блок 9. Финал -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale__banner">
+        <!-- Плашка с названием, её тоже обгрызают -->
+        <svg class="finale__plate" viewBox="0 0 1105 238" aria-hidden="true">
+          <g fill="#fff">
+            <path d="M35 97L9 43L47 44L141 37L214 29L499 36L873 29L905 47L937 31L1074 39L1072 71L1103 125L1068 133L1057 152L1087 178L1062 213L627 209C605 214 558 223 548 222C539 222 509 211 495 206L312 216L253 200L88 212L70 167L1 155L19 129L35 97Z"/>
+            <polygon class="finale__chunk finale__chunk--top" points="873,29 905,47 937,31"/>
+            <polygon class="finale__chunk finale__chunk--right" points="1103,125 1068,133 1057,152 1087,178"/>
+            <polygon class="finale__chunk finale__chunk--bottom" points="312,216 253,200 88,212"/>
+            <polygon class="finale__chunk finale__chunk--left" points="9,43 35,97 19,129 1,155"/>
+          </g>
+          <g fill="#516382">
+            <polygon points="164,105 131,219 126,230 137,234 181,107 198,92 222,35 214,29 189,86 185,83 206,20 196,17 176,83 173,81 187,20 179,23 164,81"/>
+            <polygon points="993,219 959,104 945,88 931,29 947,82 951,81 937,19 931,29 928,17 918,19 932,61 934,86 937,84 939,91 947,108 987,234 997,230"/>
+            <polygon points="917,29 934,98 949,108 960,108 955,85 937,15 934,0 918,14"/>
+          </g>
+        </svg>
+        <h2 class="finale__title" id="finale-title">Недогризли</h2>
+      </div>
+      <div class="finale__hall">
+        <img class="finale__chair" src="img/chair.svg" width="179" height="365" alt="Стул">
+        <img class="finale__chair finale__chair--middle" src="img/chair.svg" width="179" height="365" alt="Стул">
+        <img class="finale__chair finale__chair--right" src="img/chair.svg" width="179" height="365" alt="Стул">
+        <img class="finale__table" src="img/table.svg" width="367" height="349" alt="Столик с тарелкой">
+        <img class="finale__table finale__table--middle" src="img/table.svg" width="367" height="349" alt="Столик с тарелкой">
+        <img class="finale__table finale__table--right" src="img/table.svg" width="367" height="349" alt="Столик с тарелкой">
+        <img class="finale__core" src="img/plate-core.svg" width="107" height="150" alt="Огрызок яблока на тарелке">
+        <img class="finale__core finale__core--middle" src="img/plate-core.svg" width="107" height="150" alt="Огрызок яблока на тарелке">
+        <img class="finale__core finale__core--right" src="img/plate-core.svg" width="107" height="150" alt="Огрызок яблока на тарелке">
+        <!-- Огрызок, который прыгает по тарелкам -->
+        <div class="finale__apple" aria-hidden="true">
+          <img class="finale__apple-art" src="img/plate-core.svg" width="107" height="150" alt="">
+        </div>
+      </div>
+      <footer class="finale__credits">
+        <p>Киселева Алина, БДЗ266<br>Куратор: Гриднев Сергей</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

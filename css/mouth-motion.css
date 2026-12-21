@@ -1,0 +1,485 @@
+/* Блок 6. Анимации.
+   Яблоко падает в пасть, его кусают два раза, остаётся огрызок с лучами */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика яблока в пасти нет */
+  .mouth__apple {
+    --fly-x: calc(-181 * var(--px));
+    --fly-y: calc(-859 * var(--px));
+    --fly-r: 344deg;
+    z-index: 3;
+    opacity: 0;
+    rotate: none;
+    transform:
+      translate(var(--fly-x), var(--fly-y))
+      scale(var(--fly-sx), var(--fly-sy))
+      rotate(var(--fly-r));
+  }
+
+  /* --shut: насколько плотнее сходятся зубы (нужно на телефоне) */
+  .mouth__inside {
+    --shut: 0;
+    isolation: isolate;
+  }
+
+  /* Дёсны: синие полосы за зубами. Закрывают яблоко, пока пасть жуёт */
+  .mouth__inside::before,
+  .mouth__inside::after {
+    content: "";
+    grid-area: 1 / 1;
+    z-index: -1;
+    height: calc(190 * var(--px));
+    background: var(--c-slate);
+  }
+
+  .mouth__inside::before {
+    align-self: start;
+  }
+
+  /* Порядок слоёв: яблоко, зубы, крошки */
+  .mouth__teeth {
+    z-index: 2;
+  }
+
+  .mouth__crumbs {
+    z-index: 3;
+  }
+
+  .mouth__inside::after {
+    align-self: end;
+  }
+
+  .mouth__tongue {
+    transform-origin: bottom;
+  }
+
+  /* Крошки разлетаются */
+  .mouth__crumb {
+    transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--fly-r));
+  }
+
+  /* Лучи растут из-под огрызка */
+  .mouth__ray {
+    transform-box: view-box;
+    transform-origin: 184px 149px;
+    scale: 0;
+  }
+
+  /* Чтобы страница не дёргалась, когда пасть меняет высоту */
+  :root {
+    overflow-anchor: none;
+  }
+
+  /* Место под пастью, в которое она раскрывается */
+  .poster:has(.apple__pick:checked) .mouth__inside {
+    margin-bottom: calc(120 * var(--px));
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .mouth {
+    animation: loop var(--cycle) calc(var(--start-mouth) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .mouth__inside {
+      animation:
+        mouth-open 6000ms 0ms forwards,
+        jaw-shake 264ms 2160ms,
+        jaw-shake 312ms 4560ms,
+        mouth-shut 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__inside::before {
+      animation:
+        gum-upper 6000ms 0ms forwards,
+        gum-front 6000ms 0ms forwards,
+        jaw-home 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__inside::after {
+      animation:
+        gum-lower 6000ms 0ms forwards,
+        gum-front 6000ms 0ms forwards,
+        jaw-home 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        drop-x 1800ms 0ms both,
+        drop-y 1800ms 0ms both,
+        drop-r 1800ms 0ms both,
+        drop-squash 1800ms 0ms both,
+        apple-behind 1ms 1800ms forwards,
+        hand-off 1ms 2220ms forwards;
+    }
+
+    .mouth__bitten {
+      animation:
+        hand-on 1ms 2220ms both,
+        bitten-release 540ms 3240ms,
+        hand-off 1ms 4620ms forwards;
+    }
+
+    .mouth__core {
+      animation:
+        hand-on 1ms 4620ms both,
+        core-grow 720ms 5400ms forwards,
+        hand-off 1ms 7608ms forwards;
+    }
+
+    .mouth__rays {
+      transform-origin: calc(184 * var(--px)) calc(149 * var(--px));
+      animation: rays-out 240ms 7368ms ease-in forwards;
+    }
+
+    .mouth__teeth {
+      animation:
+        bite-upper 6000ms 0ms forwards,
+        jaw-home 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__teeth--lower {
+      animation:
+        bite-lower 6000ms 0ms forwards,
+        jaw-home 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__tongue {
+      animation:
+        tongue-hide 600ms 5400ms forwards,
+        tongue-back 600ms 9240ms ease-out forwards;
+    }
+
+    .mouth__crumb {
+      animation:
+        crumb-show 1200ms 2160ms forwards,
+        crumb-x 1200ms 2160ms linear,
+        crumb-y 1200ms 2160ms,
+        crumb-spin 1200ms 2160ms linear;
+    }
+
+    /* Крошки второго укуса */
+    .mouth__crumb:nth-child(n + 7) {
+      animation-delay: 4560ms;
+    }
+
+    .mouth__ray {
+      animation:
+        ray-burst 600ms 5928ms both,
+        ray-pulse 1200ms 6648ms ease-in-out infinite;
+    }
+
+    .mouth__ray:nth-child(2) { animation-delay: 5976ms, 7008ms; }
+    .mouth__ray:nth-child(3) { animation-delay: 6024ms, 6768ms; }
+    .mouth__ray:nth-child(4) { animation-delay: 6072ms, 7128ms; }
+    .mouth__ray:nth-child(5) { animation-delay: 6120ms, 6888ms; }
+    .mouth__ray:nth-child(6) { animation-delay: 6168ms, 7248ms; }
+    .mouth__ray:nth-child(7) { animation-delay: 6216ms, 6708ms; }
+    .mouth__ray:nth-child(8) { animation-delay: 6264ms, 7068ms; }
+  }
+}
+
+/* Яблоко прыгает со стола в пасть */
+@keyframes drop-x {
+  0% { --fly-x: calc(-181 * var(--px)); animation-timing-function: linear; }
+  80%, 100% { --fly-x: 0px; }
+}
+
+@keyframes drop-y {
+  0% { --fly-y: calc(-859 * var(--px)); animation-timing-function: ease-out; }
+  22% { --fly-y: calc(-959 * var(--px)); animation-timing-function: ease-in; }
+  80% { --fly-y: 0px; animation-timing-function: ease-out; }
+  90% { --fly-y: calc(-18 * var(--px)); animation-timing-function: ease-in; }
+  100% { --fly-y: 0px; }
+}
+
+@keyframes drop-r {
+  0% { --fly-r: 344deg; animation-timing-function: ease-in-out; }
+  80%, 100% { --fly-r: 712deg; }
+}
+
+/* Сплющивается от удара о язык */
+@keyframes drop-squash {
+  0% { --fly-sx: 100%; --fly-sy: 100%; animation-timing-function: ease-out; }
+  4% { --fly-sx: 110%; --fly-sy: 90%; animation-timing-function: ease-out; }
+  12% { --fly-sx: 94%; --fly-sy: 108%; animation-timing-function: ease-in-out; }
+  22% { --fly-sx: 100%; --fly-sy: 100%; animation-timing-function: ease-in; }
+  76% { --fly-sx: 94%; --fly-sy: 108%; animation-timing-function: linear; }
+  80% { --fly-sx: 116%; --fly-sy: 84%; animation-timing-function: ease-out; }
+  86% { --fly-sx: 96%; --fly-sy: 104%; animation-timing-function: ease-in-out; }
+  92%, 100% { --fly-sx: 100%; --fly-sy: 100%; }
+}
+
+/* Яблоко уходит за зубы */
+@keyframes apple-behind {
+  to { z-index: 0; }
+}
+
+/* Верхние зубы: открыть, укусить, пожевать — и ещё раз */
+@keyframes bite-upper {
+  0% { translate: 0 0; box-shadow: 0 calc((-90 - var(--shut)) * var(--px)) 0 calc(20 * var(--px)) var(--c-fruit); animation-timing-function: ease-out; }
+  10% { translate: 0 calc(-110 * var(--px)); animation-timing-function: ease-in-out; }
+  20% { translate: 0 calc(-104 * var(--px)); animation-timing-function: ease-in-out; }
+  30% { translate: 0 calc(-110 * var(--px)); animation-timing-function: ease-in-out; }
+  34% { translate: 0 calc(-112 * var(--px)); animation-timing-function: ease-in; }
+  36% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  38% { translate: 0 calc((96 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  42% { translate: 0 calc((80 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  46% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  50% { translate: 0 calc((82 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  54% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  62% { translate: 0 calc(-48 * var(--px)); animation-timing-function: ease-in-out; }
+  66%, 70% { translate: 0 calc(-40 * var(--px)); animation-timing-function: ease-out; }
+  74% { translate: 0 calc(-70 * var(--px)); animation-timing-function: ease-in; }
+  76% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  78% { translate: 0 calc((98 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  81% { translate: 0 calc((80 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  84% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  87% { translate: 0 calc((82 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  90% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  98% { translate: 0 calc(-112 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { translate: 0 calc(-104 * var(--px)); box-shadow: 0 calc((-90 - var(--shut)) * var(--px)) 0 calc(20 * var(--px)) var(--c-fruit); }
+}
+
+/* Нижние зубы: то же самое, но ещё двигаются вбок */
+@keyframes bite-lower {
+  0% { translate: 0 0; box-shadow: calc(-12 * var(--px)) 0 var(--c-slate), calc(12 * var(--px)) 0 var(--c-slate), 0 calc((90 + var(--shut)) * var(--px)) 0 calc(20 * var(--px)) var(--c-fruit); animation-timing-function: ease-out; }
+  10% { translate: 0 calc(50 * var(--px)); animation-timing-function: ease-in-out; }
+  20% { translate: 0 calc(46 * var(--px)); animation-timing-function: ease-in-out; }
+  30% { translate: 0 calc(50 * var(--px)); animation-timing-function: ease-in-out; }
+  34% { translate: 0 calc(60 * var(--px)); animation-timing-function: ease-in; }
+  36% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  38% { translate: 0 calc((-96 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  42% { translate: calc(10 * var(--px)) calc((-74 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  46% { translate: calc(-10 * var(--px)) calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  50% { translate: calc(8 * var(--px)) calc((-76 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  54% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  62% { translate: 0 calc(48 * var(--px)); animation-timing-function: ease-in-out; }
+  66%, 70% { translate: 0 calc(40 * var(--px)); animation-timing-function: ease-out; }
+  74% { translate: 0 calc(70 * var(--px)); animation-timing-function: ease-in; }
+  76% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  78% { translate: 0 calc((-98 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  81% { translate: calc(-10 * var(--px)) calc((-74 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  84% { translate: calc(10 * var(--px)) calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  87% { translate: calc(-8 * var(--px)) calc((-76 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  90% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  98% { translate: 0 0; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; box-shadow: calc(-12 * var(--px)) 0 var(--c-slate), calc(12 * var(--px)) 0 var(--c-slate), 0 calc((90 + var(--shut)) * var(--px)) 0 calc(20 * var(--px)) var(--c-fruit); }
+}
+
+/* Пасть раскрывается полностью */
+@keyframes mouth-open {
+  0%, 90% { height: calc(var(--mouth-height) * var(--px)); margin-bottom: calc(120 * var(--px)); animation-timing-function: ease-out; }
+  98% { height: calc(597 * var(--px)); margin-bottom: calc(-8 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { height: calc(589 * var(--px)); margin-bottom: 0; }
+}
+
+/* Пасть закрывается */
+@keyframes mouth-shut {
+  to { height: calc(var(--mouth-height) * var(--px)); margin-bottom: calc(120 * var(--px)); }
+}
+
+/* Зубы возвращаются на место */
+@keyframes jaw-home {
+  to { translate: 0 0; }
+}
+
+/* Язык возвращается */
+@keyframes tongue-back {
+  0% { scale: 100% 0%; }
+  70% { scale: 100% 106%; }
+  100% { scale: 100%; }
+}
+
+/* Когда дёсны закрывают яблоко */
+@keyframes gum-front {
+  0% { z-index: -1; animation-timing-function: step-end; }
+  36% { z-index: 1; animation-timing-function: step-end; }
+  55% { z-index: -1; animation-timing-function: step-end; }
+  76% { z-index: 1; animation-timing-function: step-end; }
+  91%, 100% { z-index: -1; }
+}
+
+/* Дёсны двигаются вместе с зубами */
+@keyframes gum-upper {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  10% { translate: 0 calc(-110 * var(--px)); animation-timing-function: ease-in-out; }
+  20% { translate: 0 calc(-104 * var(--px)); animation-timing-function: ease-in-out; }
+  30% { translate: 0 calc(-110 * var(--px)); animation-timing-function: ease-in-out; }
+  34% { translate: 0 calc(-112 * var(--px)); animation-timing-function: ease-in; }
+  36% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  38% { translate: 0 calc((96 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  42% { translate: 0 calc((80 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  46% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  50% { translate: 0 calc((82 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  54% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  62% { translate: 0 calc(-48 * var(--px)); animation-timing-function: ease-in-out; }
+  66%, 70% { translate: 0 calc(-40 * var(--px)); animation-timing-function: ease-out; }
+  74% { translate: 0 calc(-70 * var(--px)); animation-timing-function: ease-in; }
+  76% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  78% { translate: 0 calc((98 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  81% { translate: 0 calc((80 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  84% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  87% { translate: 0 calc((82 + var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  90% { translate: 0 calc((90 + var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  98% { translate: 0 calc(-112 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { translate: 0 calc(-104 * var(--px)); }
+}
+
+@keyframes gum-lower {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  10% { translate: 0 calc(50 * var(--px)); animation-timing-function: ease-in-out; }
+  20% { translate: 0 calc(46 * var(--px)); animation-timing-function: ease-in-out; }
+  30% { translate: 0 calc(50 * var(--px)); animation-timing-function: ease-in-out; }
+  34% { translate: 0 calc(60 * var(--px)); animation-timing-function: ease-in; }
+  36% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  38% { translate: 0 calc((-96 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  42% { translate: calc(10 * var(--px)) calc((-74 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  46% { translate: calc(-10 * var(--px)) calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  50% { translate: calc(8 * var(--px)) calc((-76 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  54% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  62% { translate: 0 calc(48 * var(--px)); animation-timing-function: ease-in-out; }
+  66%, 70% { translate: 0 calc(40 * var(--px)); animation-timing-function: ease-out; }
+  74% { translate: 0 calc(70 * var(--px)); animation-timing-function: ease-in; }
+  76% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  78% { translate: 0 calc((-98 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  81% { translate: calc(-10 * var(--px)) calc((-74 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  84% { translate: calc(10 * var(--px)) calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  87% { translate: calc(-8 * var(--px)) calc((-76 - var(--shut)) * var(--px)); animation-timing-function: ease-in-out; }
+  90% { translate: 0 calc((-90 - var(--shut)) * var(--px)); animation-timing-function: ease-out; }
+  98% { translate: 0 0; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+
+/* Пасть вздрагивает от укуса */
+@keyframes jaw-shake {
+  0% { translate: 0 0; }
+  20% { translate: 0 calc(6 * var(--px)); }
+  45% { translate: 0 calc(-4 * var(--px)); }
+  70% { translate: 0 calc(2 * var(--px)); }
+  100% { translate: 0 0; }
+}
+
+/* Огрызок вырастает */
+@keyframes core-grow {
+  0% { scale: 100%; animation-timing-function: ease-out; }
+  40% { scale: 146% 170%; animation-timing-function: ease-in-out; }
+  70% { scale: 164% 150%; animation-timing-function: ease-in-out; }
+  100% { scale: 157%; }
+}
+
+/* Язык прячется */
+@keyframes tongue-hide {
+  0% { scale: 100%; animation-timing-function: ease-out; }
+  25% { scale: 104% 110%; animation-timing-function: ease-in; }
+  100% { scale: 100% 0%; }
+}
+
+/* Надкушенное яблоко пружинит */
+@keyframes bitten-release {
+  0% { scale: 106% 88%; animation-timing-function: ease-out; }
+  45% { scale: 96% 106%; animation-timing-function: ease-in-out; }
+  75% { scale: 102% 98%; animation-timing-function: ease-in-out; }
+  100% { scale: 100%; }
+}
+
+/* Крошки разлетаются и исчезают */
+@keyframes crumb-show {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes crumb-x {
+  from { --fly-x: 0px; }
+  to { --fly-x: calc(var(--dx) * var(--px)); }
+}
+
+@keyframes crumb-y {
+  0% { --fly-y: 0px; animation-timing-function: ease-out; }
+  30% { --fly-y: calc(var(--up) * var(--px)); animation-timing-function: ease-in; }
+  100% { --fly-y: calc(var(--dy) * var(--px)); }
+}
+
+@keyframes crumb-spin {
+  from { --fly-r: 0deg; }
+  to { --fly-r: var(--spin); }
+}
+
+/* Лучи появляются */
+@keyframes ray-burst {
+  0% { scale: 0; animation-timing-function: ease-out; }
+  60% { scale: 118%; animation-timing-function: ease-in-out; }
+  100% { scale: 100%; }
+}
+
+/* Лучи исчезают */
+@keyframes rays-out {
+  to { scale: 0; }
+}
+
+/* Лучи пульсируют */
+@keyframes ray-pulse {
+  0%, 100% { scale: 100%; }
+  50% { scale: 84%; }
+}
+
+/* Телефон: пасть раскрывается шире */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .mouth__inside {
+    --shut: 26;
+  }
+
+  .mouth__apple {
+    --fly-x: calc(-3 * var(--px));
+    --fly-y: calc(-1119 * var(--px));
+  }
+
+  .poster:has(.apple__pick:checked) .mouth__inside {
+    margin-bottom: calc(398 * var(--px));
+  }
+
+  @container style(--loop: on) {
+    .mouth__inside {
+      animation:
+        mouth-open-m 6000ms 0ms forwards,
+        jaw-shake 264ms 2160ms,
+        jaw-shake 312ms 4560ms,
+        mouth-shut-m 720ms 8880ms ease-in-out forwards;
+    }
+
+    .mouth__apple {
+      animation:
+        hand-on 1ms 0ms both,
+        drop-x-m 1800ms 0ms both,
+        drop-y-m 1800ms 0ms both,
+        drop-r 1800ms 0ms both,
+        drop-squash 1800ms 0ms both,
+        apple-behind 1ms 1800ms forwards,
+        hand-off 1ms 2220ms forwards;
+    }
+  }
+}
+
+@keyframes drop-x-m {
+  0% { --fly-x: calc(-3 * var(--px)); animation-timing-function: linear; }
+  80%, 100% { --fly-x: 0px; }
+}
+
+@keyframes drop-y-m {
+  0% { --fly-y: calc(-1119 * var(--px)); animation-timing-function: ease-out; }
+  22% { --fly-y: calc(-1219 * var(--px)); animation-timing-function: ease-in; }
+  80% { --fly-y: 0px; animation-timing-function: ease-out; }
+  90% { --fly-y: calc(-18 * var(--px)); animation-timing-function: ease-in; }
+  100% { --fly-y: 0px; }
+}
+
+@keyframes mouth-open-m {
+  0%, 90% { height: calc(var(--mouth-height) * var(--px)); margin-bottom: calc(398 * var(--px)); animation-timing-function: ease-out; }
+  98% { height: calc(875 * var(--px)); margin-bottom: calc(-8 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { height: calc(867 * var(--px)); margin-bottom: 0; }
+}
+
+@keyframes mouth-shut-m {
+  to { height: calc(var(--mouth-height) * var(--px)); margin-bottom: calc(398 * var(--px)); }
+}

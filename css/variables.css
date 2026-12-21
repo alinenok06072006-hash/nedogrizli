@@ -1,0 +1,131 @@
+/* Переменные: цвета, шрифты, размеры, время.
+
+   Числа в проекте — это пиксели из макета Figma, перенесённые один к одному.
+   Макет для десктопа шириной 1280, для телефона — 320.
+   Размеры объектов собраны здесь. Отступы написаны на месте, в стилях блоков */
+
+:root {
+  /* Цвета */
+  --c-paper: #fff;
+  --c-hint: #06ae23;
+  --c-grass: #08c42a;
+  --c-bark: #c05300;
+  --c-bark-dark: #813611;
+  --c-wood: #f5a14f;
+  --c-fruit: #ffd600;
+  --c-slate: #516382;
+  --c-floor: #394c6d;
+  --c-counter-edge: #3e5172;
+  --c-apple: #fe2200;
+  --c-flesh: #f8e88c;
+
+  /* Шрифты */
+  --font-display: "Aventura", sans-serif;
+  --font-text: Arial, sans-serif;
+
+  /* Масштаб. --px — один пиксель макета, --px-m — один пиксель макета для телефона.
+     Плакат растягивается вместе с экраном, поэтому размеры пишем так: calc(число * var(--px)) */
+  --layout-width: 1280;
+  --layout-width-m: 320;
+  --px: calc(100cqi / var(--layout-width));
+  --px-m: calc(100cqi / var(--layout-width-m));
+
+  /* Размеры объектов из Figma. С буквой -m на конце — для телефона */
+
+  /* Сад */
+  --banner-width: 1182;
+  --banner-width-m: 299;
+  --tree-left-width: 794;
+  --tree-left-width-m: 327;
+  --tree-right-width: 712;
+  --fence-width: 919;
+  --fence-width-m: 177;
+  --truck-width: 508;
+  --cart-width: 423;
+  --cart-width-m: 215;
+  --cart-wheel-width: 60;
+
+  /* Яблоко */
+  --apple-width: 200;
+  --apple-width-m: 105;
+  --apple-small-width: 162;
+  --apple-big-width: 312;
+  --apple-big-width-m: 120;
+  --core-width: 160;
+  --core-width-m: 71;
+
+  /* Рынок и магазин */
+  --apples-width: 378;
+  --bananas-width: 433;
+  --oranges-width: 386;
+  --trolley-width: 450;
+  --trolley-width-m: 225;
+
+  /* Мойка */
+  --faucet-width: 399;
+  --bag-width: 407;
+  --bag-width-m: 157;
+  --water-back-width: 181;
+  --water-back-width-m: 42;
+  --water-front-width: 127;
+  --water-front-width-m: 45;
+
+  /* Пасть */
+  --mouth-height: 469;
+  --mouth-height-m: 184;
+  --teeth-width-m: 410;
+  --tongue-width: 767;
+  --tongue-width-m: 240;
+  --rays-width: 350;
+
+  /* Лапы и рюкзак */
+  --paw-width: 550;
+  --paw-width-m: 850;
+  --backpack-width: 567;
+  --backpack-width-m: 245;
+  --backpack-open-width: 662;
+
+  /* Медведь */
+  --arrow-width: 1246;
+  --arrow-width-m: 433;
+  --bear-width: 470;
+  --bear-width-m: 241;
+
+  /* Финал */
+  --sign-width: 1105;
+  --sign-width-m: 302;
+  --chair-width: 179;
+  --chair-width-m: 131;
+  --table-width: 367;
+  --table-width-m: 271;
+  --plate-core-width: 107;
+  --plate-core-width-m: 72;
+
+  /* Время. --cycle — через сколько история повторяется,
+     --start-... — через сколько после клика начинается каждый блок,
+     --loop-off — короткая пауза, за которую анимации сбрасываются */
+  --cycle: 10800ms;
+  --loop-off: 108ms;
+  --start-hero: 0ms;
+  --start-road: 4440ms;
+  --start-store: 9454ms;
+  --start-wash: 15840ms;
+  --start-mouth: 21792ms;
+  --start-grab: 29400ms;
+  --start-run: 32160ms;
+  --start-finale: 38040ms;
+}
+
+/* Телефон: другой макет, и блоки начинаются раньше */
+@media (width < 768px) {
+  :root {
+    --px: var(--px-m);
+    --start-road: 2760ms;
+    --start-store: 7200ms;
+    --start-wash: 12000ms;
+    --start-mouth: 17952ms;
+    --start-grab: 25560ms;
+    --start-run: 28320ms;
+    --start-finale: 34200ms;
+  }
+}

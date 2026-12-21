@@ -1,0 +1,302 @@
+/* Блок 1. Сад: плашка с названием, деревья с забором, газон с прицепом и грузовиком */
+
+.hero {
+  overflow: clip;
+}
+
+/* Плашка с названием */
+.hero__header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: calc(var(--banner-width) * var(--px));
+  margin: calc(74 * var(--px)) 0 0 calc(54 * var(--px));
+}
+
+.hero__header > * {
+  grid-area: 1 / 1;
+}
+
+.banner {
+  width: 100%;
+  overflow: visible;
+}
+
+.hero__heading {
+  display: flex;
+  flex-direction: column;
+  padding: calc(82 * var(--px)) calc(103 * var(--px)) 0;
+  color: var(--c-paper);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__title,
+.hero__subtitle {
+  rotate: -4deg;
+}
+
+.hero__title {
+  align-self: center;
+  font-size: calc(128 * var(--px));
+  letter-spacing: calc(3 * var(--px));
+}
+
+.hero__subtitle {
+  align-self: end;
+  margin-top: calc(9 * var(--px));
+  font-size: calc(40 * var(--px));
+}
+
+/* Деревья и забор. Лежат друг на друге в одной ячейке grid */
+.hero__garden {
+  display: grid;
+  align-items: end;
+  margin-top: calc(-135 * var(--px));
+}
+
+.hero__garden img {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.hero__tree--left {
+  justify-self: start;
+  width: calc(var(--tree-left-width) * var(--px));
+  margin: 0 0 calc(36 * var(--px)) calc(-78 * var(--px));
+}
+
+.hero__tree--right {
+  justify-self: end;
+  width: calc(var(--tree-right-width) * var(--px));
+  margin: 0 calc(-20 * var(--px)) calc(4 * var(--px)) 0;
+}
+
+.hero__fence {
+  justify-self: end;
+  width: calc(var(--fence-width) * var(--px));
+  margin-right: calc(-15 * var(--px));
+}
+
+/* Газон */
+.hero__lawn {
+  position: relative;
+  margin-top: calc(-154 * var(--px));
+  padding: calc(287 * var(--px)) 0 calc(216 * var(--px)) calc(54 * var(--px));
+  background:
+    url("../img/lawn-edge.svg") top / 100% auto no-repeat,
+    url("../img/lawn-bottom.svg") bottom / 100% auto no-repeat,
+    linear-gradient(transparent calc(158 * var(--px)), var(--c-grass) 0);
+}
+
+/* Прицеп и грузовик стоят в ряд */
+.convoy {
+  display: flex;
+  align-items: end;
+}
+
+.convoy__hitch {
+  width: calc(63 * var(--px));
+  height: calc(10 * var(--px));
+  margin-bottom: calc(96 * var(--px));
+  background: var(--c-bark);
+}
+
+.truck {
+  overflow: visible;
+  width: calc(var(--truck-width) * var(--px));
+  margin-left: calc(-24 * var(--px));
+}
+
+/* Прицеп */
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: calc(var(--cart-width) * var(--px));
+}
+
+.cart > * {
+  grid-area: 1 / 1;
+}
+
+/* Яблоко-кнопка. --branch поднимает его на ветку */
+.apple {
+  position: relative;
+  align-self: start;
+  width: calc(var(--apple-width) * var(--px));
+  --branch: calc(-829 * var(--px));
+  margin-left: calc(117 * var(--px));
+  translate: 0 var(--branch);
+  cursor: pointer;
+}
+
+.apple__fruit {
+  width: 100%;
+  overflow: visible;
+}
+
+.apple:hover .apple__fruit {
+  scale: 108%;
+}
+
+/* Рамка, когда яблоко выбрано с клавиатуры */
+.apple:has(.apple__pick:focus-visible) {
+  outline: calc(4 * var(--px)) dashed var(--c-paper);
+  outline-offset: calc(12 * var(--px));
+}
+
+/* Два кольца-подсказки вокруг яблока */
+.apple::before,
+.apple::after {
+  content: "";
+  position: absolute;
+  top: calc(-28 * var(--px));
+  left: calc(-22 * var(--px));
+  width: calc(244 * var(--px));
+  height: calc(244 * var(--px));
+  border: calc(10 * var(--px)) solid var(--c-hint);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* После клика яблоко лежит в ящике */
+.apple:has(.apple__pick:checked) {
+  translate: 0 0;
+  cursor: default;
+}
+
+.apple:has(.apple__pick:checked) .apple__fruit {
+  scale: 100%;
+}
+
+.apple:has(.apple__pick:checked)::before,
+.apple:has(.apple__pick:checked)::after {
+  content: none;
+}
+
+/* Ящик: доски нарисованы градиентом */
+.cart__crate {
+  position: relative;
+  height: calc(231 * var(--px));
+  margin-top: calc(63 * var(--px));
+  background: linear-gradient(
+    var(--c-wood) calc(64 * var(--px)),
+    var(--c-bark) 0 calc(77 * var(--px)),
+    var(--c-wood) 0 calc(144 * var(--px)),
+    var(--c-bark) 0 calc(154 * var(--px)),
+    var(--c-wood) 0 calc(215 * var(--px)),
+    var(--c-bark) 0
+  );
+}
+
+/* Ручка */
+.cart__crate::before {
+  content: "";
+  position: absolute;
+  top: calc(17 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(124 * var(--px));
+  height: calc(28 * var(--px));
+  border-radius: calc(14 * var(--px));
+  background: var(--c-bark);
+}
+
+/* Гвозди: один кружок и пять его копий-теней */
+.cart__crate::after {
+  content: "";
+  position: absolute;
+  top: calc(26 * var(--px));
+  left: calc(11 * var(--px));
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+  border-radius: 50%;
+  background: var(--c-bark);
+  box-shadow:
+    0 calc(84 * var(--px)) var(--c-bark),
+    0 calc(164 * var(--px)) var(--c-bark),
+    calc(385 * var(--px)) 0 var(--c-bark),
+    calc(385 * var(--px)) calc(84 * var(--px)) var(--c-bark),
+    calc(385 * var(--px)) calc(164 * var(--px)) var(--c-bark);
+}
+
+.cart__wheels {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(253 * var(--px));
+  padding-inline: calc(64 * var(--px));
+}
+
+.cart__wheel {
+  width: calc(var(--cart-wheel-width) * var(--px));
+}
+
+/* Телефон */
+@media (width < 768px) {
+  .hero__header {
+    --px: calc(var(--px-m) * var(--banner-width-m) / var(--banner-width));
+    width: calc(var(--banner-width-m) * var(--px-m));
+    margin: calc(22 * var(--px-m)) 0 0 calc(11 * var(--px-m));
+  }
+
+  .hero__garden {
+    margin-top: calc(5 * var(--px-m));
+  }
+
+  .hero__tree--right {
+    display: none;
+  }
+
+  .hero__tree--left {
+    width: calc(var(--tree-left-width-m) * var(--px-m));
+    margin: 0 0 calc(1 * var(--px-m)) calc(-11 * var(--px-m));
+  }
+
+  .hero__fence {
+    justify-self: start;
+    width: calc(var(--fence-width-m) * var(--px-m));
+    margin: 0 0 0 calc(148 * var(--px-m));
+  }
+
+  .hero__lawn {
+    margin-top: calc(-15 * var(--px-m));
+    padding: calc(27 * var(--px-m)) 0 calc(72 * var(--px-m)) calc(52 * var(--px-m));
+    background: var(--c-grass);
+  }
+
+  /* Трава поверх ящика */
+  .hero__lawn::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(86 * var(--px-m));
+    background: url("../img/lawn-bottom-mobile.svg") bottom / 100% auto no-repeat;
+    pointer-events: none;
+  }
+
+  .hero .convoy__hitch,
+  .hero .truck,
+  .hero .cart__wheels {
+    display: none;
+  }
+
+  .hero .cart {
+    --px: calc(var(--px-m) * var(--cart-width-m) / var(--cart-width));
+  }
+
+  .hero .cart__crate {
+    margin-top: calc(37 * var(--px-m));
+  }
+
+  .hero .cart__crate::before,
+  .hero .cart__crate::after {
+    --c-bark: var(--c-bark-dark);
+  }
+
+  .apple {
+    --branch: calc(-293 * var(--px-m));
+    width: calc(var(--apple-width-m) * var(--px-m));
+    margin-left: calc(53 * var(--px-m));
+  }
+}

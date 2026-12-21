@@ -1,0 +1,61 @@
+/* Блок 8. Медведь убегает по стрелке */
+
+.run {
+  display: grid;
+  height: calc(801 * var(--px));
+  overflow: clip;
+  background: var(--c-grass);
+}
+
+.run > *,
+:where(.run) img {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.run__arrow {
+  width: calc(var(--arrow-width) * var(--px));
+  margin-top: calc(235 * var(--px));
+}
+
+.run__bear {
+  justify-self: start;
+  width: calc(var(--bear-width) * var(--px));
+  margin: calc(260 * var(--px)) 0 0 calc(62 * var(--px));
+  overflow: visible;
+}
+
+/* Медведь из частей нужен только для бега */
+.bear__runner {
+  display: none;
+}
+
+/* Трава закрывает лапы медведя */
+.run__grass {
+  position: relative;
+  align-self: end;
+  width: 100%;
+  margin-bottom: calc(-6 * var(--px));
+}
+
+/* Телефон */
+@media (width < 768px) {
+  .run {
+    height: calc(380 * var(--px-m));
+  }
+
+  .run__arrow {
+    justify-self: start;
+    width: calc(var(--arrow-width-m) * var(--px-m));
+    margin: calc(177 * var(--px-m)) 0 0 calc(-124 * var(--px-m));
+  }
+
+  .run__bear {
+    --px: calc(var(--px-m) * var(--bear-width-m) / var(--bear-width));
+    margin: calc(150 * var(--px-m)) 0 0 calc(-70 * var(--px-m));
+  }
+
+  .run__grass {
+    margin-bottom: calc(-15 * var(--px-m));
+  }
+}

@@ -1,0 +1,38 @@
+/* Шрифт и общие стили */
+
+@font-face {
+  font-family: "Aventura";
+  src: url("../fonts/aventura-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+body {
+  background: var(--c-paper);
+  font-family: var(--font-display);
+}
+
+/* Чтобы picture и source не мешали раскладке: место занимает только сама картинка */
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
+}
+
+/* Весь плакат. От его ширины считается размер --px */
+.poster {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* Не видно на экране, но доступно скринридеру и клавиатуре */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

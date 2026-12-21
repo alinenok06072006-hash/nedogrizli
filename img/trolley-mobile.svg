@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 203">
+  <!-- корзина -->
+  <g fill="#ffd600">
+    <polygon points="16,24 174,24 175,39 12,38"/>
+    <polygon points="13,60 187,60 183,74 10,74"/>
+    <polygon points="9,96 192,96 188,109 6,109"/>
+    <polygon points="19,130 203,130 199,143 24,143"/>
+    <polygon points="0,112 13,24 26,24 9,124"/>
+    <polygon points="24,143 0,113 3,95 41,143"/>
+    <rect x="38" y="32" width="11" height="107"/>
+    <rect x="143" y="32" width="15" height="107"/>
+  </g>
+  <!-- рама с ручкой, стойка, ось, колёса -->
+  <g fill="#fff">
+    <polygon points="186,136 16,136 16,153 208,153 181,18 225,18 223,0 159,0"/>
+    <rect x="155" y="150" width="13" height="22"/>
+    <rect x="39" y="171" width="129" height="11"/>
+    <circle cx="48" cy="185" r="19"/>
+    <circle cx="160" cy="185" r="19"/>
+  </g>
+  <g fill="#516382">
+    <circle cx="48" cy="185" r="8"/>
+    <circle cx="160" cy="185" r="8"/>
+  </g>
+</svg>

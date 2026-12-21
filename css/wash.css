@@ -1,0 +1,98 @@
+/* Блок 5. Мойка: кран, вода, пакеты и яблоко на столешнице */
+
+.wash {
+  overflow: clip;
+  padding: calc(240 * var(--px)) 0 calc(294 * var(--px));
+  background: linear-gradient(
+    transparent calc(764 * var(--px)),
+    var(--c-slate) 0 calc(971 * var(--px)),
+    var(--c-counter-edge) 0
+  );
+}
+
+.wash__sink {
+  display: grid;
+}
+
+.wash__sink img {
+  grid-area: 1 / 1;
+}
+
+/* Пакеты */
+.wash__shadow {
+  align-self: end;
+  width: calc(var(--bag-width) * var(--px));
+  margin-left: calc(461 * var(--px));
+}
+
+.wash__shadow--far {
+  margin-left: calc(877 * var(--px));
+}
+
+/* Кран */
+.wash__faucet {
+  align-self: end;
+  width: calc(var(--faucet-width) * var(--px));
+  margin: 0 0 calc(-9 * var(--px)) calc(22 * var(--px));
+}
+
+/* Вода */
+.wash__stream {
+  align-self: start;
+}
+
+.wash__stream--back {
+  width: calc(var(--water-back-width) * var(--px));
+  margin: calc(115 * var(--px)) 0 0 calc(345 * var(--px));
+}
+
+.wash__stream--front {
+  width: calc(var(--water-front-width) * var(--px));
+  margin: calc(214 * var(--px)) 0 0 calc(298 * var(--px));
+}
+
+/* Яблоко */
+.wash__apple {
+  align-self: end;
+  width: calc(var(--apple-big-width) * var(--px));
+  margin: 0 0 calc(-25 * var(--px)) calc(301 * var(--px));
+  rotate: -16deg;
+}
+
+/* Телефон: один пакет вместо двух */
+@media (width < 768px) {
+  .wash {
+    padding: calc(184 * var(--px-m)) 0 calc(145 * var(--px-m));
+    background: linear-gradient(transparent calc(388 * var(--px-m)), var(--c-slate) 0);
+  }
+
+  .wash__sink {
+    --px: calc(var(--px-m) * var(--bag-width-m) / var(--bag-width));
+  }
+
+  .wash__shadow {
+    margin-left: calc(159 * var(--px-m));
+  }
+
+  .wash__shadow--far {
+    display: none;
+  }
+
+  .wash__faucet {
+    margin: 0 0 0 calc(5 * var(--px-m));
+  }
+
+  .wash__stream--back {
+    width: calc(var(--water-back-width-m) * var(--px-m));
+    margin: calc(41 * var(--px-m)) 0 0 calc(159 * var(--px-m));
+  }
+
+  .wash__stream--front {
+    width: calc(var(--water-front-width-m) * var(--px-m));
+    margin: calc(49 * var(--px-m)) 0 0 calc(111 * var(--px-m));
+  }
+
+  .wash__apple {
+    margin: 0 0 calc(-10 * var(--px-m)) calc(100 * var(--px-m));
+  }
+}

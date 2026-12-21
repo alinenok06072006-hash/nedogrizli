@@ -1,0 +1,140 @@
+/* Блок 6. Пасть: зубы, язык и яблоко */
+
+.mouth {
+  display: flow-root;
+  padding-top: calc(224 * var(--px));
+  background: var(--c-fruit);
+}
+
+.mouth__inside {
+  display: grid;
+  height: calc(var(--mouth-height) * var(--px));
+  background: var(--c-slate);
+}
+
+.mouth__inside > * {
+  grid-area: 1 / 1;
+}
+
+.mouth__teeth {
+  align-self: start;
+  width: 100%;
+  margin-top: calc(-1 * var(--px));
+}
+
+.mouth__teeth--lower {
+  align-self: end;
+  margin-top: 0;
+}
+
+.mouth__tongue {
+  align-self: end;
+  width: calc(var(--tongue-width) * var(--px));
+  margin-left: calc(257 * var(--px));
+}
+
+/* Целое и надкушенное яблоко лежат на одном месте */
+.mouth__apple,
+.mouth__bitten {
+  align-self: start;
+  width: calc(var(--apple-big-width) * var(--px));
+  margin: calc(94 * var(--px)) 0 0 calc(482 * var(--px));
+  rotate: -8deg;
+}
+
+/* Надкушенное яблоко и огрызок появляются только в анимации */
+.mouth__bitten,
+
+/* Огрызок с лучами */
+.mouth__core {
+  opacity: 0;
+}
+
+.mouth__core {
+  position: relative;
+  align-self: start;
+  width: calc(var(--core-width) * var(--px));
+  margin: calc(117 * var(--px)) 0 0 calc(558 * var(--px));
+}
+
+.mouth__core-art {
+  position: relative;
+  width: 100%;
+}
+
+.mouth__rays {
+  position: absolute;
+  left: calc(-104 * var(--px));
+  top: calc(-36 * var(--px));
+  width: calc(var(--rays-width) * var(--px));
+}
+
+/* Крошки */
+.mouth__crumbs {
+  position: relative;
+  align-self: start;
+  width: 0;
+  height: 0;
+  margin: calc(236 * var(--px)) 0 0 calc(638 * var(--px));
+}
+
+.mouth__crumb {
+  position: absolute;
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  left: calc(var(--x) * var(--px));
+  top: calc(var(--y) * var(--px));
+  background: var(--c);
+  opacity: 0;
+}
+
+/* У каждой крошки свои место, размер, цвет и полёт */
+.mouth__crumb:nth-child(1)  { --x: -60;  --y: 0;  --w: 28; --h: 20; --c: var(--c-apple); --dx: -180; --up: -120; --dy: 380; --spin: -400deg; }
+.mouth__crumb:nth-child(2)  { --x: 40;   --y: -4; --w: 20; --h: 20; --c: var(--c-flesh); --dx: 140;  --up: -160; --dy: 420; --spin: 300deg; }
+.mouth__crumb:nth-child(3)  { --x: -10;  --y: 2;  --w: 24; --h: 16;  --c: var(--c-apple); --dx: -60;  --up: -200; --dy: 360; --spin: 500deg; }
+.mouth__crumb:nth-child(4)  { --x: 90;   --y: 0;  --w: 32; --h: 20; --c: var(--c-flesh); --dx: 230;  --up: -90;  --dy: 400; --spin: -260deg; }
+.mouth__crumb:nth-child(5)  { --x: -110; --y: -2; --w: 20; --h: 16;  --c: var(--c-flesh); --dx: -250; --up: -140; --dy: 440; --spin: 360deg; }
+.mouth__crumb:nth-child(6)  { --x: 20;   --y: 0;  --w: 8;  --h: 8;  --c: var(--c-apple); --dx: 70;   --up: -230; --dy: 380; --spin: -540deg; }
+.mouth__crumb:nth-child(7)  { --x: -40;  --y: -2; --w: 24; --h: 24; --c: var(--c-flesh); --dx: -130; --up: -210; --dy: 400; --spin: 420deg; }
+.mouth__crumb:nth-child(8)  { --x: 70;   --y: 2;  --w: 28; --h: 16;  --c: var(--c-apple); --dx: 200;  --up: -170; --dy: 380; --spin: -380deg; }
+.mouth__crumb:nth-child(9)  { --x: -90;  --y: 0;  --w: 32; --h: 20; --c: var(--c-apple); --dx: -270; --up: -100; --dy: 420; --spin: 280deg; }
+.mouth__crumb:nth-child(10) { --x: 10;   --y: -4; --w: 20; --h: 16;  --c: var(--c-flesh); --dx: 20;   --up: -260; --dy: 440; --spin: -600deg; }
+.mouth__crumb:nth-child(11) { --x: 110;  --y: 0;  --w: 24; --h: 20; --c: var(--c-flesh); --dx: 280;  --up: -130; --dy: 360; --spin: 340deg; }
+.mouth__crumb:nth-child(12) { --x: -20;  --y: 2;  --w: 8;  --h: 8;  --c: var(--c-apple); --dx: -90;  --up: -180; --dy: 400; --spin: -320deg; }
+
+/* Телефон */
+@media (width < 768px) {
+  .mouth {
+    padding-top: calc(155 * var(--px-m));
+  }
+
+  .mouth__inside {
+    --px: calc(var(--px-m) * var(--mouth-height-m) / var(--mouth-height));
+    grid-template-rows: 100%;
+  }
+
+  .mouth__teeth {
+    width: calc(var(--teeth-width-m) * var(--px-m));
+    margin-left: calc(-48 * var(--px-m));
+  }
+
+  .mouth__tongue {
+    width: calc(var(--tongue-width-m) * var(--px-m));
+    margin-left: calc(40 * var(--px-m));
+  }
+
+  .mouth__apple,
+  .mouth__bitten {
+    width: calc(var(--apple-big-width-m) * var(--px-m));
+    margin: calc(44 * var(--px-m)) 0 0 calc(101 * var(--px-m));
+  }
+
+  .mouth__core {
+    --px: calc(var(--px-m) * var(--core-width-m) / var(--core-width));
+    margin: calc(92 * var(--px-m)) 0 0 calc(126 * var(--px-m));
+  }
+
+  .mouth__crumbs {
+    margin: calc(92 * var(--px-m)) 0 0 calc(161 * var(--px-m));
+  }
+}

@@ -1,0 +1,180 @@
+/* Блок 8. Анимации. Выезжает стрелка, по ней пробегает медведь */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* До клика стрелка и медведь ждут за левым краем */
+  .run__arrow {
+    translate: calc(-1280 * var(--px)) 0;
+  }
+
+  .run__bear {
+    translate: calc(-560 * var(--px)) 0;
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .run {
+    animation: loop var(--cycle) calc(var(--start-run) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .run__arrow {
+      animation:
+        arrow-in 1080ms 0ms both,
+        arrow-out 720ms 8880ms ease-in forwards;
+    }
+
+    .run__bear {
+      animation: bear-run 3360ms 1080ms linear both;
+    }
+
+    /* Вместо неподвижного медведя показываем медведя из частей */
+    .bear__still {
+      display: none;
+    }
+
+    .bear__runner {
+      display: inline;
+    }
+
+    /* Точки, вокруг которых вращаются части */
+    .bear__rig { transform-origin: 235px 369px; }
+    .bear__leg { transform-origin: 235px 256px; }
+    .bear__shin { transform-origin: 235px 318px; }
+    .bear__foot { transform-origin: 236px 368px; }
+    .bear__arm { transform-origin: 350px 197px; }
+    .bear__pack { transform-origin: 300px 80px; }
+    .bear__cap { transform-origin: 320px 40px; }
+
+    .bear__leg { animation: leg-thigh 640ms 1080ms ease-in-out 6; }
+    .bear__shin { animation: leg-shin 640ms 1080ms ease-in-out 6; }
+    .bear__foot { animation: leg-foot 640ms 1080ms ease-in-out 6; }
+
+    /* Вторая нога шагает в противофазе */
+    .bear__leg--far,
+    .bear__leg--far :is(.bear__shin, .bear__foot) {
+      animation-delay: 760ms;
+      animation-iteration-count: 7;
+    }
+
+    .bear__arm { animation: arm-swing 640ms 1080ms ease-in-out 6; }
+    .bear__rig { animation: bear-bob 320ms 1080ms 12; }
+    .bear__pack { animation: pack-swing 320ms 1080ms ease-in-out 12; }
+    .bear__cap { animation: cap-flap 320ms 1080ms ease-in-out 12; }
+  }
+}
+
+/* Стрелка въезжает */
+@keyframes arrow-in {
+  0% { translate: calc(-1280 * var(--px)) 0; animation-timing-function: ease-out; }
+  75% { translate: calc(24 * var(--px)) 0; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+
+/* Медведь пробегает через экран */
+@keyframes bear-run {
+  from { translate: calc(-560 * var(--px)) 0; }
+  to { translate: calc(1260 * var(--px)) 0; }
+}
+
+/* Нога: бедро */
+@keyframes leg-thigh {
+  0%, 100% { rotate: -40deg; }
+  12% { rotate: -20deg; animation-timing-function: linear; }
+  25% { rotate: 8deg; animation-timing-function: linear; }
+  38% { rotate: 38deg; animation-timing-function: ease-out; }
+  50% { rotate: 44deg; }
+  80% { rotate: -56deg; }
+}
+
+/* Голень */
+@keyframes leg-shin {
+  0%, 100% { rotate: 14deg; }
+  12% { rotate: 38deg; }
+  25% { rotate: 24deg; }
+  38% { rotate: 12deg; }
+  52% { rotate: 62deg; }
+  66% { rotate: 98deg; }
+  82% { rotate: 76deg; }
+}
+
+/* Стопа */
+@keyframes leg-foot {
+  0%, 100% { rotate: 4deg; }
+  12% { rotate: -18deg; animation-timing-function: linear; }
+  25% { rotate: -32deg; animation-timing-function: linear; }
+  38% { rotate: -14deg; }
+  52% { rotate: 26deg; }
+  80% { rotate: 6deg; }
+}
+
+/* Лапа */
+@keyframes arm-swing {
+  0%, 100% { rotate: 78deg; }
+  46% { rotate: -8deg; }
+}
+
+/* Тело подпрыгивает на каждом шаге */
+@keyframes bear-bob {
+  0%, 100% { translate: 0 0; scale: 100%; rotate: 2deg; animation-timing-function: ease-out; }
+  25% { translate: 0 9px; scale: 102% 97%; rotate: 3deg; animation-timing-function: ease-in-out; }
+  75% { translate: 0 -11px; scale: 99% 102%; rotate: 1deg; animation-timing-function: ease-in; }
+}
+
+/* Рюкзак болтается */
+@keyframes pack-swing {
+  0%, 100% { rotate: 4deg; }
+  50% { rotate: -3deg; }
+}
+
+/* Кепка подпрыгивает */
+@keyframes cap-flap {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -5deg; }
+  70% { rotate: 1deg; }
+}
+
+/* Стрелка уезжает */
+@keyframes arrow-out {
+  0% { translate: 0 0; }
+  25% { translate: calc(-24 * var(--px)) 0; animation-timing-function: ease-in; }
+  100% { translate: calc(1300 * var(--px)) 0; }
+}
+
+/* Телефон */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .run__arrow {
+    translate: calc(-320 * var(--px-m)) 0;
+  }
+
+  .run__bear {
+    translate: calc(-300 * var(--px-m)) 0;
+  }
+
+  @container style(--loop: on) {
+    .run__arrow {
+      animation:
+        arrow-in-m 1080ms 0ms both,
+        arrow-out-m 720ms 8880ms ease-in forwards;
+    }
+
+    .run__bear {
+      animation: bear-run-m 3360ms 1080ms linear both;
+    }
+  }
+}
+
+@keyframes arrow-in-m {
+  0% { translate: calc(-320 * var(--px-m)) 0; animation-timing-function: ease-out; }
+  75% { translate: calc(6 * var(--px-m)) 0; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+
+@keyframes arrow-out-m {
+  0% { translate: 0 0; }
+  25% { translate: calc(-6 * var(--px-m)) 0; animation-timing-function: ease-in; }
+  100% { translate: calc(460 * var(--px-m)) 0; }
+}
+
+@keyframes bear-run-m {
+  from { translate: calc(-300 * var(--px-m)) 0; }
+  to { translate: calc(400 * var(--px-m)) 0; }
+}

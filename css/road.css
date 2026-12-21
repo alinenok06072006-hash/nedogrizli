@@ -1,0 +1,68 @@
+/* Блок 2. Дорога. Жёлтая полоса дороги — фон блока */
+
+.road {
+  overflow: clip;
+  display: grid;
+  padding: calc(229 * var(--px)) 0 calc(252 * var(--px));
+  background: linear-gradient(var(--c-fruit) 0 0) 0 calc(540 * var(--px)) / 100% calc(73 * var(--px)) no-repeat;
+}
+
+.road > * {
+  grid-area: 1 / 1;
+}
+
+.road__apple {
+  align-self: start;
+  justify-self: start;
+  width: calc(var(--apple-small-width) * var(--px));
+  margin: calc(189 * var(--px)) 0 calc(-20 * var(--px)) calc(225 * var(--px));
+}
+
+/* Грузовик едет влево, поэтому прицеп справа от него */
+.convoy--reverse {
+  margin-left: calc(-844 * var(--px));
+}
+
+.convoy--reverse .truck {
+  position: relative;
+  margin: 0 calc(-24 * var(--px)) 0 0;
+}
+
+/* Ручка и гвозди отражены */
+.cart--reverse .cart__crate::before {
+  left: calc(153 * var(--px));
+}
+
+.cart--reverse .cart__crate::after {
+  left: calc(15 * var(--px));
+}
+
+/* Телефон: грузовик без прицепа, едет вправо */
+@media (width < 768px) {
+  .road {
+    padding: calc(146 * var(--px-m)) 0 calc(214 * var(--px-m));
+    background-position: 0 calc(292 * var(--px-m));
+    background-size: 100% calc(23 * var(--px-m));
+  }
+
+  .road__apple {
+    width: calc(var(--apple-width-m) * var(--px-m));
+    margin: calc(63 * var(--px-m)) 0 0 calc(104 * var(--px-m));
+  }
+
+  .convoy--reverse {
+    align-self: start;
+    margin-left: calc(222 * var(--px-m));
+  }
+
+  /* Грузовик уменьшен с 551 до 292 и развёрнут */
+  .road .truck {
+    --px: calc(var(--px-m) * 292 / 551);
+    scale: -1 1;
+  }
+
+  .road .convoy__hitch,
+  .road .cart {
+    display: none;
+  }
+}

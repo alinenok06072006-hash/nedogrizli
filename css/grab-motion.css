@@ -1,0 +1,214 @@
+/* Блок 7. Анимации.
+   Огрызок падает в открытый рюкзак, крышка закрывается, лапы хватают рюкзак */
+
+@media (prefers-reduced-motion: no-preference) {
+  .grab__core {
+    --fly-x: calc(-4 * var(--px));
+    --fly-y: calc(-567 * var(--px));
+    --fly-s: 157%;
+    transform-origin: bottom;
+    transform:
+      translate(var(--fly-x), var(--fly-y))
+      scale(var(--fly-s))
+      scale(var(--fly-sx), var(--fly-sy))
+      rotate(var(--fly-r));
+  }
+
+  /* --dir: в какую сторону двигается лапа */
+  .grab__paw {
+    --dir: 1;
+  }
+
+  .grab__paw--right {
+    --dir: -1;
+  }
+
+  /* Рюкзак приседает от удара */
+  .grab__backpack {
+    transform-origin: bottom;
+  }
+
+  /* После клика */
+  .poster:has(.apple__pick:checked) .grab {
+    animation: loop var(--cycle) calc(var(--start-grab) - var(--loop-off)) infinite;
+  }
+
+  @container style(--loop: on) {
+    .grab__core {
+      animation:
+        hand-on 1ms 0ms both,
+        core-fall-x 1200ms 0ms linear both,
+        core-fall-y 1500ms 0ms both,
+        core-fall-s 1200ms 0ms ease-in both,
+        core-fall-r 1200ms 0ms both,
+        core-stretch 1500ms 0ms both,
+        hand-off 1ms 1500ms forwards;
+    }
+
+    .grab__paw {
+      animation:
+        paw-reach 1320ms 120ms forwards,
+        paw-grab 480ms 2040ms forwards,
+        paw-front 1ms 2040ms forwards,
+        paw-release 1080ms 8400ms forwards;
+    }
+
+    .grab__backpack {
+      animation:
+        hand-off 1ms 0ms forwards,
+        hand-on 1ms 1920ms forwards,
+        backpack-catch 360ms 1920ms,
+        backpack-squeeze 360ms 2376ms;
+    }
+
+    .grab__backpack--open {
+      animation:
+        hand-on 1ms 0ms both,
+        backpack-catch 480ms 1500ms,
+        hand-off 1ms 1920ms forwards;
+    }
+  }
+}
+
+/* Огрызок подпрыгивает и падает в рюкзак */
+@keyframes core-fall-x {
+  from { --fly-x: calc(-4 * var(--px)); }
+  to { --fly-x: 0px; }
+}
+
+@keyframes core-fall-y {
+  0% { --fly-y: calc(-567 * var(--px)); animation-timing-function: ease-out; }
+  24% { --fly-y: calc(-607 * var(--px)); animation-timing-function: ease-in; }
+  80% { --fly-y: 0px; animation-timing-function: linear; }
+  100% { --fly-y: calc(300 * var(--px)); }
+}
+
+@keyframes core-fall-s {
+  from { --fly-s: 157%; }
+  to { --fly-s: 100%; }
+}
+
+@keyframes core-fall-r {
+  0% { --fly-r: 0deg; animation-timing-function: ease-out; }
+  30% { --fly-r: -6deg; animation-timing-function: ease-in-out; }
+  100% { --fly-r: 0deg; }
+}
+
+/* Вытягивается в полёте */
+@keyframes core-stretch {
+  0% { --fly-sx: 100%; --fly-sy: 100%; }
+  6% { --fly-sx: 92%; --fly-sy: 110%; }
+  24% { --fly-sx: 100%; --fly-sy: 100%; }
+  72%, 100% { --fly-sx: 94%; --fly-sy: 108%; }
+}
+
+/* Лапы тянутся к рюкзаку */
+@keyframes paw-reach {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  18% { translate: calc(var(--dir) * -20 * var(--px)) 0; animation-timing-function: ease-in-out; }
+  73% { translate: calc(var(--dir) * 70 * var(--px)) calc(-6 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { translate: calc(var(--dir) * 60 * var(--px)) 0; }
+}
+
+/* Лапы выходят поверх рюкзака */
+@keyframes paw-front {
+  to { z-index: 1; }
+}
+
+/* Лапы хватают */
+@keyframes paw-grab {
+  0% { translate: calc(var(--dir) * 60 * var(--px)) 0; animation-timing-function: ease-out; }
+  30% { translate: calc(var(--dir) * 44 * var(--px)) 0; animation-timing-function: ease-in; }
+  70% { translate: calc(var(--dir) * 112 * var(--px)) 0; animation-timing-function: ease-out; }
+  100% { translate: calc(var(--dir) * 100 * var(--px)) 0; }
+}
+
+/* Рюкзак сжимается в лапах */
+@keyframes backpack-squeeze {
+  0% { scale: 100%; animation-timing-function: ease-out; }
+  30% { scale: 94% 104%; animation-timing-function: ease-in-out; }
+  70% { scale: 102% 99%; }
+  100% { scale: 100%; }
+}
+
+/* Рюкзак приседает от удара */
+@keyframes backpack-catch {
+  0% { scale: 100%; }
+  30% { scale: 104% 94%; }
+  65% { scale: 98% 102%; }
+  100% { scale: 100%; }
+}
+
+/* Лапы отпускают рюкзак */
+@keyframes paw-release {
+  0% { translate: calc(var(--dir) * 100 * var(--px)) 0; animation-timing-function: ease-out; }
+  25% { translate: calc(var(--dir) * 80 * var(--px)) calc(-6 * var(--px)); animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+
+/* Телефон: лапы опускаются на рюкзак сверху */
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .grab__core {
+    --fly-x: calc(14 * var(--px));
+    --fly-y: calc(-1059 * var(--px));
+    --fly-s: 161%;
+  }
+
+  @container style(--loop: on) {
+    .grab__paw {
+      animation:
+        paw-reach-m 1320ms 120ms forwards,
+        paw-grab-m 480ms 2040ms forwards,
+        paw-front 1ms 2040ms forwards,
+        paw-release-m 1080ms 8400ms forwards;
+    }
+
+    .grab__core {
+      animation:
+        hand-on 1ms 0ms both,
+        core-fall-x-m 1200ms 0ms linear both,
+        core-fall-y-m 1500ms 0ms both,
+        core-fall-s-m 1200ms 0ms ease-in both,
+        core-fall-r 1200ms 0ms both,
+        core-stretch 1500ms 0ms both,
+        hand-off 1ms 1500ms forwards;
+    }
+  }
+}
+
+@keyframes core-fall-x-m {
+  from { --fly-x: calc(14 * var(--px)); }
+  to { --fly-x: 0px; }
+}
+
+@keyframes core-fall-y-m {
+  0% { --fly-y: calc(-1059 * var(--px)); animation-timing-function: ease-out; }
+  24% { --fly-y: calc(-1099 * var(--px)); animation-timing-function: ease-in; }
+  80% { --fly-y: 0px; animation-timing-function: linear; }
+  100% { --fly-y: calc(300 * var(--px)); }
+}
+
+@keyframes core-fall-s-m {
+  from { --fly-s: 161%; }
+  to { --fly-s: 100%; }
+}
+
+@keyframes paw-reach-m {
+  0% { rotate: calc(var(--dir) * 16deg); translate: 0 0; animation-timing-function: ease-out; }
+  18% { rotate: calc(var(--dir) * 12deg); translate: 0 0; animation-timing-function: ease-in-out; }
+  73% { rotate: calc(var(--dir) * 31deg); translate: calc(var(--dir) * 22 * var(--px-m)) calc(12 * var(--px-m)); animation-timing-function: ease-in-out; }
+  100% { rotate: calc(var(--dir) * 28deg); translate: calc(var(--dir) * 18 * var(--px-m)) calc(9 * var(--px-m)); }
+}
+
+@keyframes paw-grab-m {
+  0% { rotate: calc(var(--dir) * 28deg); translate: calc(var(--dir) * 18 * var(--px-m)) calc(9 * var(--px-m)); animation-timing-function: ease-out; }
+  30% { rotate: calc(var(--dir) * 25deg); translate: calc(var(--dir) * 14 * var(--px-m)) calc(6 * var(--px-m)); animation-timing-function: ease-in; }
+  70% { rotate: calc(var(--dir) * 38deg); translate: calc(var(--dir) * 36 * var(--px-m)) calc(28 * var(--px-m)); animation-timing-function: ease-out; }
+  100% { rotate: calc(var(--dir) * 36deg); translate: calc(var(--dir) * 32 * var(--px-m)) calc(24 * var(--px-m)); }
+}
+
+@keyframes paw-release-m {
+  0% { rotate: calc(var(--dir) * 36deg); translate: calc(var(--dir) * 32 * var(--px-m)) calc(24 * var(--px-m)); animation-timing-function: ease-out; }
+  25% { rotate: calc(var(--dir) * 30deg); translate: calc(var(--dir) * 26 * var(--px-m)) calc(15 * var(--px-m)); animation-timing-function: ease-in-out; }
+  100% { rotate: calc(var(--dir) * 16deg); translate: 0 0; }
+}

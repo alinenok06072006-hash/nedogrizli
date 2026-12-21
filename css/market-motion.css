@@ -1,0 +1,21 @@
+/* Блок 3. Анимации. Фрукт дрожит при наведении */
+
+@media (prefers-reduced-motion: no-preference) {
+  .market__fruit {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .market__fruit:hover {
+    animation: fruit-shiver 576ms ease-in-out infinite;
+  }
+}
+
+/* Дрожь */
+@keyframes fruit-shiver {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  20% { rotate: -4deg; translate: -1px 0; }
+  45% { rotate: 3deg; translate: 1px -1px; }
+  70% { rotate: -2deg; translate: 0 0; }
+  85% { rotate: 1deg; translate: 0 0; }
+}
