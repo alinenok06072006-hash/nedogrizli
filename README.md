@@ -4,11 +4,11 @@
 
 ## Ссылка на сайт
 
-[Ссылка на GitHub Pages](https://alinenok06072006-hash.github.io/BASEGROTESK/) !!!
+[Ссылка на GitHub Pages](https://alinenok06072006-hash.github.io/nedogrizli/)
 
 ## Скриншот
 
-![Главная страница сайта](img/screenshot.png) 
+![Главная страница сайта](img/firstscreen.png) 
 
 ## Автор
 
